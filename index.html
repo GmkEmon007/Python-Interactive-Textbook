@@ -65,12 +65,27 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s, border-color 0.25s; }
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
   body {
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text-body);
     line-height: 1.75;
+  }
+  .main {
+    max-width: 100%;
     overflow-x: hidden;
+  }
+  pre, code, textarea {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .console-output {
+    white-space: pre-wrap !important;
+    word-wrap: break-word;
   }
 
   /* ── INTERACTIVE SIDEBAR ── */
