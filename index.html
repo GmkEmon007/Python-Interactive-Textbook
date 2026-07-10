@@ -282,12 +282,47 @@
   }
   .back-to-top.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
 
+  /* ── MOBILE NAV BAR ── */
+  .mobile-top-bar {
+    display: none; position: fixed; top: 0; left: 0; right: 0; height: 56px;
+    background: var(--white); border-bottom: 1px solid var(--border-color);
+    z-index: 150; align-items: center; padding: 0 16px; gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .mobile-menu-btn {
+    background: none; border: none; font-size: 24px; color: var(--indigo);
+    cursor: pointer; padding: 4px 8px; display: flex; align-items: center;
+  }
+  .mobile-title {
+    font-size: 16px; font-weight: 700; color: var(--text-dark);
+  }
+  .sidebar-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4); z-index: 95; display: none; opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Responsive Table Scroll */
+  .styled-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   @media(max-width: 768px){
-    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .mobile-top-bar { display: flex; }
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
     .sidebar.open { transform: translateX(0); }
-    .main { margin-left: 0; }
-    .content { padding: 20px; }
-    .chapter-header { padding: 30px 20px; }
+    .sidebar.open + .sidebar-overlay { display: block; opacity: 1; }
+    .main { margin-left: 0; padding-top: 56px; }
+    .content { padding: 16px; }
+    .chapter-header { padding: 28px 16px; }
+    .floating-mascot-container { bottom: 15px; right: 15px; }
+    .floating-mascot-avatar { font-size: 32px; }
+    .floating-mascot-bubble { width: 180px; bottom: 42px; font-size: 11px; }
+    .header-actions { top: 10px; right: 10px; z-index: 200; }
+    .theme-toggle-btn { padding: 6px 10px; font-size: 11px; }
   }
 
   /* ── PROGRESS TRACKER ── */
@@ -531,6 +566,13 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 </head>
 <body>
+
+<!-- Mobile Header Navigation -->
+<div class="mobile-top-bar">
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="mobile-title">AIBD Python</span>
+</div>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
 <div class="header-actions">
   <button class="theme-toggle-btn" onclick="toggleTheme()">🌓 Toggle Theme</button>
@@ -8642,6 +8684,13 @@ print('Class 32 code running successfully')</code></pre>
   /* ══════════════════════════════════════
      3. COLLAPSIBLE SIDEBAR GROUPS
   ══════════════════════════════════════ */
+  function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) {
+      sidebar.classList.toggle("open");
+    }
+  }
+
   function toggleModuleGroup(element) {
     const parent = element.parentElement;
     const content = element.nextElementSibling;
@@ -9064,6 +9113,11 @@ sys.stderr = io.StringIO()
     const target = document.querySelector(targetId);
     if (target) {
       gsap.to(window, { duration: 0.8, scrollTo: target, ease: "power2.inOut" });
+    }
+    // Close sidebar on mobile after navigating
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar && sidebar.classList.contains("open")) {
+      toggleSidebar();
     }
   }
 
