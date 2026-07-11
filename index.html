@@ -1480,35 +1480,37 @@ while True:
   <section id="ch03">
     <div class="chapter-header" data-num="03">
       <div class="chapter-num">Module 1: File Handling & Essentials · Class 03</div>
-      <h1>Working with Directories</h1>
+      <h1>Working with Directories (os & pathlib)</h1>
     </div>
     
     <div class="content">
+      <!-- Class Information Stats -->
       <div class="stats-bar">
-        <div class="stats-item">Difficulty: ⭐⭐⭐☆☆</div>
-        <div class="stats-item">⏱️ Reading: 25 mins</div>
-        <div class="stats-item">💻 Coding: 20 mins</div>
+        <div class="stats-item">Difficulty: Beginner → Intermediate</div>
+        <div class="stats-item">⏱️ Duration: 2 Hours (120 min)</div>
+        <div class="stats-item">Prerequisites: Variables, Functions, Loops, File Reading, File Writing</div>
       </div>
       
       <!-- Mascot Tip for ch03 -->
       <div class="mascot-box">
         <div class="mascot-avatar">🐍</div>
         <div class="mascot-bubble">
-          <strong>Pip the Python:</strong> Folders are just like boxes for your video games. You can put games in boxes, label them, or delete them safely with Pathlib!
+          <strong>Pip the Python:</strong> Hey friends! In Class 02 we wrote data to files. Today we learn to manage the folders (directories) where those files live! Folders are like boxes for your video games—you can put games in boxes, label them, or delete them safely!
         </div>
       </div>
 
-      <!-- 1. Class Information -->
+      <!-- 1. Class Information Details -->
       <div class="section" style="border-left-color: var(--indigo);">
         <h2>📋 Class Information</h2>
         <table class="styled-table">
           <tr><th>Meta Details</th><th>Value</th></tr>
           <tr><td>Class Number</td><td>Class 03</td></tr>
           <tr><td>Module</td><td>Module 1: File Handling & Essentials</td></tr>
-          <tr><td>Topic</td><td>Working with Directories</td></tr>
-          <tr><td>Duration</td><td>2 Hours</td></tr>
-          <tr><td>Difficulty</td><td>⭐⭐⭐☆☆</td></tr>
-          <tr><td>Required Files</td><td>my_workspace/ (directory created in lab)</td></tr>
+          <tr><td>Topic</td><td>Working with Directories (os & pathlib)</td></tr>
+          <tr><td>Duration</td><td>2 Hours (120 Minutes)</td></tr>
+          <tr><td>Difficulty</td><td>Beginner → Intermediate</td></tr>
+          <tr><td>Prerequisites</td><td>Variables, Functions, Loops, File Reading, File Writing</td></tr>
+          <tr><td>Required Files</td><td>my_workspace/ (directory created in class), notes.txt</td></tr>
           <tr><td>Required Software</td><td>Python 3.12+, VS Code, Terminal</td></tr>
         </table>
       </div>
@@ -1516,236 +1518,358 @@ while True:
       <!-- 2. Learning Objectives -->
       <div class="section">
         <h2>📘 Learning Objectives</h2>
+        <p>By the end of this class, students will be able to:</p>
         <ul>
-          <li>Contrast the modern pathlib.Path module with legacy os.path methods.</li>
-<li>Create directories recursively using mkdir(parents=True).</li>
-<li>Scan and filter folder items using iterdir() and glob patterns.</li>
-<li>Delete files and folders safely without raising OS exceptions.</li>
-
+          <li>Understand what directories (folders) are.</li>
+          <li>Navigate folders using Python.</li>
+          <li>Use the legacy <code>os</code> module.</li>
+          <li>Use the modern <code>pathlib</code> module.</li>
+          <li>Create and delete folders.</li>
+          <li>Rename folders.</li>
+          <li>List files and folders.</li>
+          <li>Check whether a file or folder exists.</li>
+          <li>Build a simple Directory Explorer.</li>
         </ul>
-        <p style="margin-top:10px;"><strong>Expected Outcomes:</strong> By the end of this class, students will be able to write scripts that automatically traverse nested directories, group files by type, and clean up empty folders.</p>
       </div>
 
       <!-- 3. Previous Class Review -->
       <div class="quiz-container" style="border-left-color: var(--violet);">
         <h3>⏱️ Previous Class Review (10 min)</h3>
-        <p>Quick revision questions from earlier concepts:</p>
-        <ol style="margin-left: 20px;">
-          <li>What is the main difference between 'w' and 'a' modes?</li>
-<li>How do tell() and seek() assist in managing files?</li>
-<li>Why is 'x' mode useful when opening new files?</li>
-
-        </ol>
+        <p>Quick recall revision questions for students:</p>
+        <ul style="margin-left: 20px; line-height: 1.8;">
+          <li>What is the difference between <code>"w"</code> and <code>"a"</code> modes?</li>
+          <li>What does <code>seek()</code> do?</li>
+          <li>What does <code>tell()</code> return?</li>
+          <li>What is the file cursor?</li>
+          <li>Why should we use <code>with open(...)</code>?</li>
+        </ul>
       </div>
 
-      <!-- 4. Introduction -->
+      <!-- 4. Part 1 - Introduction -->
       <div class="section">
-        <h2>📖 Introduction</h2>
-        <p>Managing folders is essential for automation scripts. Renaming 1000 download images, grouping database csv files by year, or cleaning temp logs is impossible manually. Learning folder structures lets you build automated scripts that clean up your hard drive in seconds.</p>
-      </div>
-
-      <!-- 5. Theory -->
-      <div class="section">
-        <h2>📖 Core Theory & Operation</h2>
+        <h2>📖 Part 1 — Introduction (10 Minutes)</h2>
+        <p>A <strong>directory</strong> is simply another name for a <strong>folder</strong>. Every file on your computer lives inside a directory.</p>
         
-        <h3>1. os vs Pathlib</h3>
-        <p>The old <code>os</code> module treats paths as raw strings. This makes joining paths messy and platform-dependent (Windows uses backslash, Unix uses forward slash). The <code>pathlib.Path</code> class treats paths as rich objects, letting you use the slash operator (e.g. <code>Path('dir') / 'file.txt'</code>) regardless of OS.</p>
-        <h3>2. Navigating the File System</h3>
-        <p>Use <code>Path.cwd()</code> for the current working directory, and <code>Path.home()</code> for the user home directory. To create directory structures, use <code>mkdir(parents=True, exist_ok=True)</code> which builds intermediate folders automatically.</p>
-    
-      </div>
-
-      <!-- 6. Visual Diagrams -->
-      <div class="section" style="border-left-color: var(--amber);">
-        <h2>📊 Visual Diagram</h2>
-        <div class="visual-diagram" style="font-family: monospace;">
-          Pathlib Path Object -> mkdir(parents=True) -> Directory Created -> iterdir() scans files -> rmdir() cleans folders
+        <h3 style="margin-top: 15px;">Filing Cabinet Analogy</h3>
+        <p>Imagine a filing cabinet in an office:</p>
+        <div class="visual-diagram" style="text-align: left; padding: 15px; font-family: monospace;">
+          Filing Cabinet ➔ Drawer ➔ Folder ➔ Document
+        </div>
+        <p>In a computer system, this maps to:</p>
+        <div class="visual-diagram" style="text-align: left; padding: 15px; font-family: monospace;">
+          Disk (C:) ➔ Directory ➔ Subdirectory ➔ File
         </div>
       </div>
 
-      <!-- 7. Real-Life Analogy -->
-      <div class="analogy-card">
-        <h4>🧠 Real-Life Analogy</h4>
-        <p>The old os module is like giving someone string instructions ('turn left, walk 100m') to find a room. Pathlib is like giving them a smart GPS coordinate object that handles navigation details automatically!</p>
+      <!-- 5. Part 2 - The os Module -->
+      <div class="section">
+        <h2>📖 Part 2 — The os Module (25 Minutes)</h2>
+        <p>Python's built-in <code>os</code> module allows us to interact with the operating system.</p>
+        <div class="code-container">
+          <pre class="code-block"><code>import os
+
+# 1. Get Current Working Directory (getcwd)
+print(os.getcwd()) # Output: C:\\Users\\Emon\\Desktop\\Python
+
+# 2. Change Directory (chdir)
+os.chdir("Projects") # Moves Python script execution context into that folder
+
+# 3. List Files and Directories (listdir)
+print(os.listdir()) # Output: ['app.py', 'notes.txt', 'image.jpg']</code></pre>
+        </div>
       </div>
 
-      <!-- 8. Syntax Section -->
+      <!-- 6. Part 3 - Creating Directories -->
       <div class="section">
-        <h2>💻 Syntax Reference</h2>
+        <h2>📖 Part 3 — Creating Directories (10 Minutes)</h2>
+        <p>We can create new folders directly from Python:</p>
+        <div class="code-container">
+          <pre class="code-block"><code>import os
+
+# Create a single folder
+os.mkdir("Students")
+
+# Create nested folders recursively
+os.makedirs("Python/Class1")</code></pre>
+        </div>
+      </div>
+
+      <!-- 7. Part 4 - Removing Directories -->
+      <div class="section">
+        <h2>📖 Part 4 — Removing Directories & Renaming (10 Minutes)</h2>
+        <p>We can delete empty folders and rename folders:</p>
+        <div class="code-container">
+          <pre class="code-block"><code>import os
+
+# Delete an empty folder
+os.rmdir("Students")
+
+# Delete nested empty folders recursively
+os.removedirs("Python/Class1")
+
+# Rename folder
+os.rename("OldFolder", "NewFolder")</code></pre>
+        </div>
+      </div>
+
+      <!-- 8. Part 5 - Checking Existence -->
+      <div class="section">
+        <h2>📖 Part 5 — Checking if File/Folder Exists (10 Minutes)</h2>
+        <p>Use <code>os.path</code> functions to inspect paths:</p>
+        <div class="code-container">
+          <pre class="code-block"><code>import os
+
+# Check if path exists
+print(os.path.exists("notes.txt")) # True or False
+
+# Check if path is a directory
+print(os.path.isdir("Projects")) # True or False
+
+# Check if path is a file
+print(os.path.isfile("data.csv")) # True or False</code></pre>
+        </div>
+      </div>
+
+      <!-- 9. Part 6 - The pathlib Module -->
+      <div class="section">
+        <h2>📖 Part 6 — The Modern pathlib Module (20 Minutes)</h2>
+        <p>Modern Python recommends using <code>pathlib</code>. It treats paths as objects rather than plain strings, making path manipulation cross-platform and cleaner.</p>
+        <div class="code-container">
+          <pre class="code-block"><code>from pathlib import Path
+
+# Get current folder
+path = Path.cwd()
+print(path) # Output: C:\\Users\\Emon\\Desktop
+
+# Get user home folder
+print(Path.home()) # Output: C:\\Users\\Emon
+
+# Create folder
+Path("Projects").mkdir(exist_ok=True)
+
+# Check existence
+print(Path("notes.txt").exists())
+print(Path("notes.txt").is_file())
+print(Path("Projects").is_dir())
+
+# Iterate through files in directory
+for item in Path(".").iterdir():
+    print(item)</code></pre>
+        </div>
+      </div>
+
+      <!-- 10. os vs pathlib Comparison -->
+      <div class="section">
+        <h2>📊 os vs pathlib comparison</h2>
         <table class="styled-table">
-          <tr><th>Function / Signature</th><th>Behavior Details</th></tr>
-          
-        <tr><td><code>Path.cwd()</code></td><td>Returns current working directory.</td></tr>
-        <tr><td><code>path.mkdir(parents=True, exist_ok=True)</code></td><td>Creates path folders. parents=True builds parents. exist_ok prevents crashes if existing.</td></tr>
-        <tr><td><code>path.iterdir()</code></td><td>Iterates through files/directories in path.</td></tr>
-        <tr><td><code>path.rmdir()</code></td><td>Removes directory (must be empty).</td></tr>
-    
+          <tr><th>Feature</th><th>os module</th><th>pathlib module</th></tr>
+          <tr><td><strong>Paradigm</strong></td><td>Older, uses raw strings</td><td>Modern, uses Path objects</td></tr>
+          <tr><td><strong>Syntax Clarity</strong></td><td>Complex string joins</td><td>Intuitive division operator (/)</td></tr>
+          <tr><td><strong>Cross-platform</strong></td><td>Requires manual separator handling</td><td>Handles slash direction automatically</td></tr>
+          <tr><td><strong>Recommendation</strong></td><td>Still widely used in legacy systems</td><td>Recommended for all new codebase projects</td></tr>
         </table>
       </div>
 
-      <!-- 9. Live Coding -->
+      <!-- 11. Live Coding -->
       <div class="section">
-        <h2>💻 Live Coding Blueprint</h2>
-        <p><strong>Scenario:</strong> Build a Directory Organizer Script</p>
-        <div class="code-container">
-          <pre class="code-block"><code>from pathlib import Path
-import shutil
-
-# Scan current folder and group txt files
-target = Path("./workspace")
-target.mkdir(exist_ok=True)
-(target / "notes.txt").write_text("Hello")
-(target / "data.csv").write_text("1,2,3")
-
-# Organize files into Text and CSV folders
-for item in target.iterdir():
-    if item.is_file():
-        dest_folder = target / item.suffix[1:].upper()
-        dest_folder.mkdir(exist_ok=True)
-        shutil.move(str(item), str(dest_folder / item.name))</code></pre>
-        </div>
-      </div>
-
-      <!-- 10 & 11 & 12. Multiple Examples -->
-      <div class="section">
-        <h2>💻 Practice Examples & Runs</h2>
+        <h2>💻 Live Coding Blueprint (25 Minutes)</h2>
         
+        <h3>Program 1: Display current directory</h3>
         <div class="code-container">
-          <div class="output-title">Example 1: Safe Path Joining</div>
-          <pre class="code-block"><code>from pathlib import Path
-base = Path.cwd()
-file_path = base / "downloads" / "log.txt"
-print(file_path)</code></pre>
+          <pre class="code-block"><code>import os
+print(f"Current Directory: {os.getcwd()}")</code></pre>
         </div>
+
+        <h3 style="margin-top: 20px;">Program 2: Create a folder</h3>
         <div class="code-container">
-          <div class="output-title">Example 2: Listing Files with Glob</div>
           <pre class="code-block"><code>from pathlib import Path
-# Print all python files in parent directory
-for py_file in Path("..").glob("*.py"):
-    print(py_file.name)</code></pre>
+Path("Assignments").mkdir(exist_ok=True)
+print("Folder created successfully!")</code></pre>
         </div>
-    
-        <p style="margin-top: 15px;"><strong>Code Walkthrough:</strong> Line 1: Imports Path class from pathlib.
-Line 2-4: Creates a workspace folder recursively.
-Line 5: Loops through files inside workspace.
-Line 6-9: Extracts suffixes (e.g. .txt), creates subfolders, and moves files into them.</p>
-        <p style="margin-top: 10px;"><strong>Expected Output:</strong></p>
-        <pre class="console-output" style="background:#0f172a; color:#34D399; padding:10px 14px; border-radius:6px; font-family:monospace; font-size:13px; margin-top:5px;">(Creates TXT and CSV subfolders and moves notes.txt and data.csv into them)</pre>
+
+        <h3 style="margin-top: 20px;">Program 3: Rename a folder</h3>
+        <div class="code-container">
+          <pre class="code-block"><code>import os
+if os.path.exists("Assignments"):
+    os.rename("Assignments", "Python_Assignments")
+    print("Renamed folder successfully!")</code></pre>
+        </div>
+
+        <h3 style="margin-top: 20px;">Program 4: List every file in directory</h3>
+        <div class="code-container">
+          <pre class="code-block"><code>from pathlib import Path
+for item in Path(".").iterdir():
+    type_label = "Folder" if item.is_dir() else "File"
+    print(f"[{type_label}] {item.name}")</code></pre>
+        </div>
+
+        <h3 style="margin-top: 20px;">Program 5: Check if a file exists</h3>
+        <div class="code-container">
+          <pre class="code-block"><code>from pathlib import Path
+file_path = Path("report.pdf")
+if file_path.exists():
+    print("report.pdf exists!")
+else:
+    print("report.pdf is missing.")</code></pre>
+        </div>
       </div>
 
-      <!-- 13. Common Errors -->
+      <!-- 12. Practice Exercises -->
+      <div class="quiz-container">
+        <h3>✏️ Practice Exercises (20 Minutes)</h3>
+        <ul style="margin-left: 20px; line-height: 1.8;">
+          <li><strong>Exercise 1:</strong> Write a script that prints the current working directory path.</li>
+          <li><strong>Exercise 2:</strong> Programmatically create a folder named <code>Photos</code>.</li>
+          <li><strong>Exercise 3:</strong> Rename the <code>Photos</code> folder to <code>Vacation_Photos</code>.</li>
+          <li><strong>Exercise 4:</strong> Check if <code>Vacation_Photos</code> exists, and if so, delete it using <code>rmdir()</code>.</li>
+          <li><strong>Exercise 5:</strong> Iterate through the current directory and display only directories.</li>
+        </ul>
+      </div>
+
+      <!-- 13. Mini Project -->
+      <div class="section" style="border-left-color: var(--violet);">
+        <h2>🛠️ Mini Project: Terminal Directory Explorer (10 Minutes)</h2>
+        <p>Build a console application menu prompting the user to explore the filesystem.</p>
+        <div class="code-container">
+          <pre class="code-block"><code>import os
+from pathlib import Path
+
+def show_menu():
+    print("\\n========================")
+    print("   Directory Explorer   ")
+    print("========================")
+    print("1. Show Current Folder")
+    print("2. List Files")
+    print("3. Create Folder")
+    print("4. Delete Folder")
+    print("5. Rename Folder")
+    print("6. Check File Exists")
+    print("7. Exit")
+
+while True:
+    show_menu()
+    choice = input("Choice: ")
+    if choice == "1":
+        print(f"Current Path: {Path.cwd()}")
+    elif choice == "2":
+        for item in Path(".").iterdir():
+            print(f" - {item.name} ({'Folder' if item.is_dir() else 'File'})")
+    elif choice == "3":
+        name = input("Folder Name: ")
+        Path(name).mkdir(exist_ok=True)
+        print("Folder Created Successfully!")
+    elif choice == "4":
+        name = input("Folder Name to Delete: ")
+        try:
+            Path(name).rmdir()
+            print("Folder Deleted Successfully!")
+        except Exception as e:
+            print(f"Error: {e}")
+    elif choice == "5":
+        old_name = input("Current Name: ")
+        new_name = input("New Name: ")
+        try:
+            os.rename(old_name, new_name)
+            print("Folder Renamed Successfully!")
+        except Exception as e:
+            print(f"Error: {e}")
+    elif choice == "6":
+        name = input("Filename: ")
+        if Path(name).exists():
+            print(f"✅ {name} exists!")
+        else:
+            print(f"❌ {name} does not exist.")
+    elif choice == "7":
+        print("Goodbye!")
+        break</code></pre>
+        </div>
+      </div>
+
+      <!-- 14. Coding Challenge -->
+      <div class="section" style="border-left-color: var(--amber);">
+        <h2>🚀 Coding Challenge</h2>
+        <p>Write a script to programmatically build the following layout using Python directories creation only:</p>
+        <div class="visual-diagram" style="text-align: left; padding: 15px; font-family: monospace;">
+          PythonCourse/<br>
+          ├── Module1/<br>
+          ├── Module2/<br>
+          ├── Module3/<br>
+          ├── Assignments/<br>
+          └── Projects/
+        </div>
+      </div>
+
+      <!-- 15. Common Errors -->
       <div class="callout callout-warn">
         <div class="callout-text">
           <strong>⚠️ Common Errors & Troubleshooting:</strong>
-          <ul style="margin-left:20px; font-size:13.5px; margin-top:5px;">
-            <li><strong>FileNotFoundError:</strong> Directory path doesn't exist. <br><span style='color:var(--green); font-weight:600;'>Solution:</span> Check spelling or use Path.exists() before scanning.</li>
-<li><strong>OSError (Directory not empty):</strong> Calling rmdir() on a directory containing files. <br><span style='color:var(--green); font-weight:600;'>Solution:</span> Empty folder files first, or use shutil.rmtree() for recursive deletion.</li>
-
+          <ul style="margin-left: 20px; font-size: 13.5px; margin-top: 5px;">
+            <li><strong>FileExistsError:</strong> Occurs when calling <code>os.mkdir()</code> or <code>Path.mkdir()</code> on an existing directory. <br><span style='color:var(--green); font-weight:600;'>Solution:</span> Use <code>exist_ok=True</code> inside pathlib, or check path existence first.</li>
+            <li><strong>OSError (Directory not empty):</strong> Occurs when calling <code>rmdir()</code> on a folder containing files. <br><span style='color:var(--green); font-weight:600;'>Solution:</span> Delete files inside the folder first, or use <code>shutil.rmtree()</code> for recursive folder wipes.</li>
           </ul>
         </div>
       </div>
 
-      <!-- 14. Best Practices -->
+      <!-- 16. Best Practices -->
       <div class="callout callout-success">
         <div class="callout-text">
-          <strong>✅ Best Practices & Coding Standards:</strong>
-          <p>Always use pathlib.Path over raw os strings. Use parents=True and exist_ok=True when creating directories to prevent crash exceptions.</p>
+          <strong>✅ Best Practices & PEP 8 Coding Standards:</strong>
+          <ul>
+            <li>Prefer <code>pathlib</code> for new projects instead of legacy <code>os.path</code>.</li>
+            <li>Always verify file/folder existence before deletion to prevent runtime crashes.</li>
+            <li>Use meaningful, lowercase, underscore-separated folder names.</li>
+            <li>Avoid hard-coded absolute directory path strings. Use relative layouts or system-aware constructs.</li>
+          </ul>
         </div>
       </div>
 
-      <!-- 15. Memory Tips -->
-      <div class="callout callout-info">
-        <div class="callout-text">
-          <strong>🧠 Memory Tip:</strong>
-          <p>iterdir() returns a generator. It doesn't load all file paths into RAM at once, keeping system memory consumption low.</p>
-        </div>
-      </div>
-
-      <!-- 16. Mini Exercise -->
-      <div class="quiz-container">
-        <h3>✏️ Mini Exercises</h3>
-        
-      <p>1. What does <code>Path.cwd()</code> return? (Answer: Current Working Directory)</p>
-      <p>2. Fill in the blank to check if a path exists: <code>if path._______():</code> (Answer: exists)</p>
-    
-      </div>
-
-      <!-- 17. Coding Challenge -->
-      <div class="section" style="border-left-color: var(--violet);">
-        <h2>🚀 Coding Challenge</h2>
-        <p>Write a program that scans a folder and displays the name and file size of the largest file.</p>
-      </div>
-
-      <!-- 18. Mini Project -->
-      <div class="section">
-        <h2>🛠️ Mini Project</h2>
-        <p>Build an automated duplicate file scanner that checks for files with the same name across nested subfolders.</p>
-      </div>
-
-      <!-- 19. Homework -->
+      <!-- 17. Homework -->
       <div class="section" style="border-left-color: var(--green);">
-        <h2>🏠 Homework Assignment</h2>
-        <p>Create a script that lists all subdirectories inside your User Home folder and writes them to directories.txt.</p>
+        <h2>🏠 Homework Assignment: folder_manager.py</h2>
+        <p>Create a program that prompts the user and allows them to: show the current working directory, create a folder, rename a folder, delete an empty folder, list all items in the directory, and check if a given file/folder exists.</p>
       </div>
 
-      <!-- 20. Interview Questions -->
+      <!-- 18. Interview Questions -->
       <div class="quiz-container" style="border-left-color: var(--indigo);">
-        <h3>🗣️ Interview Q&A Challenge</h3>
-        <div class="q-num">Q: Why is pathlib.Path superior to the legacy os module for path operations?</div>
-        <button class="q-reveal-btn" onclick="toggleSolution(this)" style="margin-top:10px; background:var(--bg); border:1px solid var(--indigo-border); padding:6px 12px; border-radius:6px; font-size:11px; font-weight:600; color:var(--indigo); cursor:pointer;">Reveal Answer ❯</button>
-        <div class="q-solution" style="display:none; margin-top:10px; padding:12px; background:var(--indigo-light); border-left:3px solid var(--indigo); border-radius:4px; font-size:13.5px; color:var(--text-dark);">
-          <strong>Answer:</strong> pathlib.Path treats paths as objects rather than strings. It overrides operators like '/' to join paths safely on any OS, eliminating slashes differences (\ vs /).
-        </div>
-      </div>
-
-      <!-- 21 & 22. MCQs & Short Questions -->
-      <div class="quiz-container">
-        <h3>❓ Review Quiz (MCQs & Short Questions)</h3>
-        
-        <div class="q-item" style="margin-top:10px;">
-          <div class="q-num">MCQ 1</div>
-          <div class="q-text">Which pathlib method checks if a path points to a file?</div>
-          <div class="quiz-options">
-            
-          <div class="quiz-option" data-correct="false" onclick="checkQuizOption(this, false, 'Selected is_dir()')">is_dir()</div>
-
-          <div class="quiz-option" data-correct="true" onclick="checkQuizOption(this, true, 'Selected is_file()')">is_file()</div>
-
-          <div class="quiz-option" data-correct="false" onclick="checkQuizOption(this, false, 'Selected exists()')">exists()</div>
-
-          <div class="quiz-option" data-correct="false" onclick="checkQuizOption(this, false, 'Selected iterdir()')">iterdir()</div>
-
-          </div>
-        </div>
-
-        <h4 style="margin-top: 15px; margin-bottom: 5px;">Short Theory Questions:</h4>
-        <ol style="margin-left: 20px;">
-          <li>What is the difference between Path.cwd() and Path.home()?</li>
-<li>What happens if you run rmdir() on a non-empty folder?</li>
-
+        <h3>🗣️ Interview Questions</h3>
+        <ol style="margin-left: 20px; line-height: 1.8;">
+          <li><strong>What is a directory?</strong> (A folder structure used to organize files in a computer file system.)</li>
+          <li><strong>What is the difference between a file and a folder?</strong> (A file stores raw text or binary data; a folder is a container mapping path hierarchies to files.)</li>
+          <li><strong>What does os.getcwd() do?</strong> (Returns the current working directory path string.)</li>
+          <li><strong>What is the purpose of os.listdir()?</strong> (Returns a list containing the names of files/folders in the specified directory.)</li>
+          <li><strong>What is the difference between os.mkdir() and os.makedirs()?</strong> (mkdir creates a single directory; makedures recursively creates parent directories if missing.)</li>
+          <li><strong>What is the difference between os.path.isfile() and os.path.isdir()?</strong> (isfile checks if the target path is a file; isdir checks if it points to a directory.)</li>
+          <li><strong>Why is pathlib recommended for modern Python development?</strong> (It models paths as objects instead of plain strings, making path actions cross-platform.)</li>
         </ol>
       </div>
 
-      <!-- 23 & 24. Practical Lab & Graded Assignment -->
-      <div class="section">
-        <h2>🧪 Lab Operations & Assignment</h2>
-        <p><strong>Practical Lab:</strong> Write a python script that cleans a folder by deleting any file with extension .tmp.</p>
-        <p style="margin-top: 10px;"><strong>Graded Assignment:</strong> Build a recursive folder copier that duplicates a directory tree structure without copying files.</p>
+      <!-- 19 & 20. MCQs & Short Questions -->
+      <div class="quiz-container">
+        <h3>❓ Review Quiz (MCQs & Short Questions)</h3>
+        <div class="q-item">
+          <div class="q-num">MCQ 1</div>
+          <div class="q-text">Which pathlib method gets the user's home directory?</div>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="checkQuizOption(this, false, 'cwd() gets the current working directory')">a) cwd()</div>
+            <div class="quiz-option" data-correct="true" onclick="checkQuizOption(this, true, 'Correct! home() gets the home directory of the current user.')">b) home()</div>
+            <div class="quiz-option" onclick="checkQuizOption(this, false, 'iterdir() iterates through directory files')">c) iterdir()</div>
+            <div class="quiz-option" onclick="checkQuizOption(this, false, 'rmdir() deletes empty directories')">d) rmdir()</div>
+          </div>
+        </div>
       </div>
 
-      <!-- 25. Summary -->
+      <!-- 21. Summary -->
       <div class="section" style="border-left-color: var(--green);">
         <h2>📝 Summary & Takeaways</h2>
         <ul>
-          <li>Pathlib Path objects represent paths cross-platform.</li>
-<li>mkdir() creates directories; exist_ok=True prevents crashes.</li>
-<li>iterdir() iterates directories in a memory-safe generator structure.</li>
-<li>rmdir() deletes directories only if they are empty.</li>
-
+          <li>A directory represents a directory/folder container holding files.</li>
+          <li>The <code>os</code> module provides basic filesystem navigation.</li>
+          <li>The modern <code>pathlib.Path</code> wrapper treats paths as objects, offering clean cross-platform syntax.</li>
+          <li>Use <code>mkdir()</code> to create directories, <code>rmdir()</code> to remove empty directories, and <code>rename()</code> to rename folders.</li>
         </ul>
       </div>
 
-      <!-- 26. Next Class Preview -->
+      <!-- 22. Next Class Preview -->
       <div class="callout callout-info" style="margin-top: 20px;">
         <div class="callout-text">
           <strong>⏭️ Preview of Next Class:</strong>
@@ -1753,12 +1877,23 @@ Line 6-9: Extracts suffixes (e.g. .txt), creates subfolders, and moves files int
         </div>
       </div>
 
+      <!-- W3Schools styled exercise -->
+      <div class="w3-exercise-card">
+        <h4>Exercise:</h4>
+        <p>Complete the code to check if a path exists using pathlib:</p>
+        <div class="w3-exercise-box">
+          <code>print(Path("data.csv").<input type="text" class="w3-exercise-input" data-answer="exists" style="width: 58px;">())</code>
+        </div>
+        <button class="w3-exercise-btn" onclick="checkW3Exercise(this)">Submit Answer ❯</button>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="w3-prev-next-nav" style="display: none;">
+        <button class="nav-btn-w3" onclick="navigateClass(-1)">❮ Previous Class</button>
+        <button class="nav-btn-w3" onclick="navigateClass(1)">Next Class ❯</button>
+      </div>
+
     </div>
-  </section>
-
-
-  <!-- ══ CLASS 04 ══ -->
-    <!-- ══ CLASS 04 ══ -->
   <section id="ch04">
     <div class="chapter-header" data-num="04">
       <div class="chapter-num">Module 1: File Handling & Essentials · Class 04</div>
