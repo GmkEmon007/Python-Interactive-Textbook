@@ -1903,16 +1903,16 @@ while True:
     <div class="content">
       <!-- Stats Bar -->
       <div class="stats-bar">
-        <div class="stats-item">Difficulty: ⭐⭐⭐☆☆ Beginner → Intermediate</div>
+        <div class="stats-item">Difficulty: ⭐⭐☆☆☆ Easy & Fun!</div>
         <div class="stats-item">⏱️ Duration: 2 Hours (120 min)</div>
-        <div class="stats-item">Prerequisites: File Handling Basics, Lists & Dictionaries, Custom Classes</div>
+        <div class="stats-item">Prerequisites: Python Basics, Lists, Simple Dictionaries</div>
       </div>
       
       <!-- Mascot Tip for ch04 -->
       <div class="mascot-box">
         <div class="mascot-avatar">🐍</div>
         <div class="mascot-bubble">
-          <strong>Pip the Python:</strong> Hey kids! Text files are human-readable, but binary files speak the native language of computers (0s and 1s). Today, we'll learn to save entire Python objects like lists, player states, or game levels directly to disk!
+          <strong>Pip the Python:</strong> Don't worry! Today we're learning a superpower: freezing Python data (like lists and game scores) into a secret file, and thawing them back to life later! It's like freezing a Lego castle to rebuild it instantly!
         </div>
       </div>
 
@@ -1920,430 +1920,178 @@ while True:
       <div class="section" style="border-left-color: var(--indigo);">
         <h2>📋 Class Information</h2>
         <table class="styled-table">
-          <tr><th>Meta Details</th><th>Value</th></tr>
-          <tr><td>Class Number</td><td>Class 04</td></tr>
-          <tr><td>Module</td><td>Module 1: File Handling & Essentials</td></tr>
-          <tr><td>Topic</td><td>Binary Files & Serialization</td></tr>
-          <tr><td>Duration</td><td>2 Hours</td></tr>
-          <tr><td>Practical</td><td>Yes</td></tr>
-          <tr><td>Mini Project</td><td>Save Game & Contact Manager</td></tr>
-          <tr><td>Required Modules</td><td>pickle</td></tr>
-          <tr><td>Required Knowledge</td><td>Text Files, File Modes, Variables, Functions</td></tr>
+          <tr><th>What We Will Use</th><th>Details</th></tr>
+          <tr><td>Topic</td><td>Binary Files & Serialization (Freezing & Loading Objects)</td></tr>
+          <tr><td>Duration</td><td>2 Hours (Super Simple steps)</td></tr>
+          <tr><td>Practical Work</td><td>Yes! We'll save a Game character and contact list</td></tr>
+          <tr><td>Python tool</td><td>The <code>pickle</code> module (built-in)</td></tr>
         </table>
       </div>
 
       <!-- 2. Learning Objectives -->
       <div class="section">
         <h2>📘 Learning Objectives</h2>
-        <p>By the end of this class, students will be able to:</p>
+        <p>By the end of this class, you will be able to:</p>
         <ul>
-          <li>✅ Understand binary files</li>
-          <li>✅ Explain the difference between text and binary files</li>
-          <li>✅ Understand bytes</li>
-          <li>✅ Open binary files correctly</li>
-          <li>✅ Serialize Python objects</li>
-          <li>✅ Restore Python objects</li>
-          <li>✅ Understand Pickle</li>
-          <li>✅ Understand Pickle security</li>
-          <li>✅ Save Python classes directly</li>
-          <li>✅ Build real save systems</li>
+          <li>🎈 Tell the difference between a text file (read by humans) and a binary file (read by computers).</li>
+          <li>🎈 Understand what bits (0s and 1s) and bytes (groups of 8 bits) are.</li>
+          <li>🎈 Open files in binary modes (like <code>wb</code> for writing and <code>rb</code> for reading).</li>
+          <li>🎈 Freeze (serialize) and thaw (deserialize) Python variables using the <code>pickle</code> tool.</li>
+          <li>🎈 Build a Game Save System to save score, level, and player name!</li>
         </ul>
       </div>
 
-      <!-- 3. Class Timeline -->
-      <div class="section">
-        <h2>⏱️ Class Timeline</h2>
-        <table class="styled-table">
-          <tr><th>Time</th><th>Topic</th></tr>
-          <tr><td>10 min</td><td>Previous Class Review</td></tr>
-          <tr><td>20 min</td><td>Binary Files</td></tr>
-          <tr><td>20 min</td><td>Bytes & Encoding</td></tr>
-          <tr><td>20 min</td><td>File Modes</td></tr>
-          <tr><td>30 min</td><td>Pickle Module</td></tr>
-          <tr><td>10 min</td><td>Mini Project</td></tr>
-          <tr><td>10 min</td><td>Quiz & Homework</td></tr>
-        </table>
-      </div>
-
-      <!-- 4. Previous Class Review -->
+      <!-- 3. Previous Class Review -->
       <div class="quiz-container" style="border-left-color: var(--violet);">
-        <h3>⏱️ Previous Class Review (10 Minutes)</h3>
-        <p>Revision questions for students:</p>
+        <h3>⏱️ Quick Review Game (10 Minutes)</h3>
+        <p>Can you recall these from last class?</p>
         <ul style="margin-left: 20px; line-height: 1.8; list-style-type: none; padding-left: 0;">
           <li><strong>Q1: What is a directory?</strong></li>
-          <li style="color: var(--green); margin-bottom: 10px;">➔ Answer: A folder that stores files.</li>
-          <li><strong>Q2: Which module is the modern way to work with folders?</strong></li>
-          <li style="color: var(--green); margin-bottom: 10px;">➔ Answer: <code>pathlib</code></li>
-          <li><strong>Q3: How do we create a folder?</strong></li>
-          <li style="color: var(--green); margin-bottom: 10px;">➔ Answer: <code>Path("Projects").mkdir()</code></li>
-          <li><strong>Q4: How do we list files?</strong></li>
-          <li style="color: var(--green);">➔ Answer: <code>os.listdir()</code> or <code>Path(".").iterdir()</code></li>
+          <li style="color: var(--green); margin-bottom: 8px;">➔ Answer: Just a fancy word for a folder!</li>
+          <li><strong>Q2: What is the modern way to handle folders in Python?</strong></li>
+          <li style="color: var(--green); margin-bottom: 8px;">➔ Answer: Using the <code>pathlib</code> module.</li>
+          <li><strong>Q3: How do we create a folder named "Games"?</strong></li>
+          <li style="color: var(--green);">➔ Answer: <code>Path("Games").mkdir()</code></li>
         </ul>
       </div>
 
-      <!-- 5. Today's Topic Introduction -->
+      <!-- 4. Text vs Binary Files -->
       <div class="section">
-        <h2>📖 Today's Topic</h2>
-        <div class="visual-diagram" style="text-align: center; padding: 15px; font-family: monospace;">
-          Text Files ➔ Binary Files ➔ Saving Python Objects (Like professional software!)
+        <h2>📖 Part 1 — Text Files vs Binary Files</h2>
+        <p>Computers speak a secret language of <code>0</code>s and <code>1</code>s (called **Bits**). <strong>Eight bits</strong> grouped together make **1 Byte**.</p>
+
+        <div class="analogy-card" style="margin-top:15px;">
+          <h4>🧠 The Lego Analogy</h4>
+          <p>Imagine you built a big Lego Castle (your Python variables). If you want to send it to a friend in the mail, you can't fit the castle in the mailbox! You have to take the bricks apart, put them in a box, and mail them (this is **Serialization** or **Pickling**). When your friend gets the box, they put the bricks back together using instructions (this is **Deserialization** or **Unpickling**)!</p>
         </div>
-        
-        <h3 style="margin-top:20px;">🎮 Real-Life Story</h3>
-        <p>Imagine you are making a video game. The player has a <strong>Name, Health, Coins, Weapons, and Level</strong>. When the player exits the game, everything must be saved. Tomorrow, when the player opens the game again, everything should come back exactly the same! How do we achieve this? <strong>Binary files!</strong></p>
+
+        <table class="styled-table" style="margin-top:15px;">
+          <tr><th>Text File (.txt)</th><th>Binary File (.png, .pkl)</th></tr>
+          <tr><td>Like a handwritten letter. You can read it!</td><td>Like a sealed computer chip. Only machines can read it!</td></tr>
+          <tr><td>Stores text/letters.</td><td>Stores raw bytes (0s and 1s).</td></tr>
+          <tr><td>Shows normal words in Notepad.</td><td>Shows scrambled characters (<code>♦☺☻╣▒▒▓▓</code>) in Notepad.</td></tr>
+        </table>
       </div>
 
-      <!-- 6. Part 1 - What is a Binary File? -->
+      <!-- 5. Coding Comparison -->
       <div class="section">
-        <h2>📖 Part 1 — What is a Binary File?</h2>
-        <p>Everything inside a computer is stored as <code>0</code> or <code>1</code>. These are called <strong>Bits</strong>. Computers understand only electric ON (1) or electric OFF (0).</p>
+        <h2>💻 How to Write Binary Files in Python</h2>
+        <p>In text files, we write strings. In binary files, we write bytes by placing a <code>b</code> before the string!</p>
         
-        <h3 style="margin-top:15px;">Bit vs Byte</h3>
-        <p>One single bit is a <code>1</code> or a <code>0</code>. An entire group of <strong>eight bits</strong> makes up <strong>1 Byte</strong>.</p>
-        
-        <div class="visual-diagram" style="text-align: left; padding: 15px; font-family: monospace; line-height: 1.6;">
-          1 bit ➔ 0 or 1<br><br>
-          8 bits ➔ 01000001 ➔ 1 Byte
-        </div>
-
-        <h3 style="margin-top:20px;">Why Bytes?</h3>
-        <p>Computers do not understand the word "Hello" directly. Instead, they read raw bytes representing the binary signals:</p>
-        <div class="visual-diagram" style="text-align: left; padding: 15px; font-family: monospace; line-height: 1.4;">
-          01001000 (H)<br>
-          01100101 (e)<br>
-          01101100 (l)<br>
-          01101100 (l)<br>
-          01101111 (o)
-        </div>
-
-        <h3 style="margin-top:20px;">Text Files vs Binary Files</h3>
-        <p><strong>Text Files:</strong> Suppose we save "Hello" inside <code>hello.txt</code>. The computer stores the numbers <code>72, 101, 108, 108, 111</code>, which are converted to binary. Python automatically handles character mappings under the hood so we do not notice.</p>
-        <p><strong>Binary Files:</strong> Storing data as raw bytes (like Images, Videos, Audio, PDFs, Excel sheets, ZIP files, or Pickled databases). If you open them in Notepad, you see scrambled characters like <code>♦☺☻╣▒▒▓▓</code> because they are not meant to be read as text.</p>
-
-        <div class="analogy-card" style="margin-top:20px;">
-          <h4>🧠 Real-Life Analogy</h4>
-          <ul>
-            <li><strong>Text File:</strong> Like a written paper letter. Anyone can read it directly.</li>
-            <li><strong>Binary File:</strong> Like a sealed machine chip. Humans cannot read it, but machines decode it instantly.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 7. Code Comparison -->
-      <div class="section">
-        <h2>💻 Text vs Binary Writing Code Comparison</h2>
-        
-        <h3>Text File Example</h3>
+        <h3>Writing a text file:</h3>
         <div class="code-container">
           <pre class="code-block"><code>with open("notes.txt", "w") as file:
-    file.write("Python")</code></pre>
+    file.write("Python") # Writes standard text</code></pre>
         </div>
-        <p>If you open <code>notes.txt</code> in Notepad, you see: <code>Python</code>.</p>
 
-        <h3 style="margin-top:20px;">Binary File Example</h3>
+        <h3 style="margin-top:20px;">Writing a binary file:</h3>
         <div class="code-container">
           <pre class="code-block"><code>with open("data.bin", "wb") as file:
-    file.write(b"Python")</code></pre>
+    file.write(b"Python") # Notice the 'b' for bytes!</code></pre>
         </div>
-        <p>Notice the prefix <code>b</code> which means <strong>Bytes</strong>, not a plain String.</p>
-
-        <h3 style="margin-top:20px;">What is b?</h3>
-        <div class="code-container">
-          <pre class="code-block"><code>print(type("Hello")) # Output: &lt;class 'str'&gt;
-print(type(b"Hello")) # Output: &lt;class 'bytes'&gt;</code></pre>
-        </div>
-      </div>
-
-      <!-- 8. Why Use Binary Files -->
-      <div class="section">
-        <h2>📖 Why Use Binary Files?</h2>
-        <p>Because binary files can store complex structures without losing information, including:</p>
-        <ul>
-          <li>✅ Images, Videos, and Audio</li>
-          <li>✅ Machine Learning Models</li>
-          <li>✅ Databases</li>
-          <li>✅ Python Objects & Game States</li>
-        </ul>
-
-        <table class="styled-table" style="margin-top:20px;">
-          <tr><th>Text File</th><th>Binary File</th></tr>
-          <tr><td>Human readable</td><td>Machine readable</td></tr>
-          <tr><td>Stores characters</td><td>Stores bytes</td></tr>
-          <tr><td>Uses encoding</td><td>Raw binary</td></tr>
-          <tr><td>Format example: .txt</td><td>Format example: .jpg, .pdf, .pickle</td></tr>
-        </table>
-      </div>
-
-      <!-- 9. Character Encodings -->
-      <div class="section">
-        <h2>📖 Understanding Character Encoding</h2>
-        <p>Humans read the letter <code>A</code>, the computer stores ASCII/Unicode <code>65</code>, which translates to binary <code>01000001</code>. Python maps characters to bytes using encodings like UTF-8.</p>
-        <div class="code-container">
-          <pre class="code-block"><code>text = "Hello"
-# Convert string to bytes (Encoding)
-data = text.encode("utf-8")
-print(data) # Output: b'Hello'
-
-# Convert bytes back to string (Decoding)
-print(data.decode("utf-8")) # Output: Hello</code></pre>
-        </div>
-      </div>
-
-      <!-- 10. Binary File Modes -->
-      <div class="section">
-        <h2>📖 Part 3 — Binary File Modes</h2>
-        <p>To read or write binary data, we append <code>'b'</code> to the file mode:</p>
-        <table class="styled-table">
-          <tr><th>Mode</th><th>Description</th></tr>
-          <tr><td><code>"wb"</code></td><td>Write Binary (Overwrites file, creates if missing).</td></tr>
-          <tr><td><code>"rb"</code></td><td>Read Binary (Opens existing file for reading, errors if missing).</td></tr>
-          <tr><td><code>"ab"</code></td><td>Append Binary (Appends data to the end of the file).</td></tr>
-          <tr><td><code>"rb+"</code></td><td>Read/Write Binary (Opens existing file, pointer at start).</td></tr>
-          <tr><td><code>"wb+"</code></td><td>Write/Read Binary (Overwrites, creates new file).</td></tr>
-        </table>
-
-        <h3 style="margin-top:20px;">Basic Binary Write & Read Example</h3>
-        <div class="code-container">
-          <pre class="code-block"><code># Writing raw bytes to a file
-with open("data.bin", "wb") as f:
-    f.write(b'ABC
-') # Writes ASCII values for A, B, C and newline
-
-# Reading raw bytes
-with open("data.bin", "rb") as f:
-    content = f.read()
-    print(content) # Output: b'ABC\n'</code></pre>
-        </div>
-      </div>
-
-      <!-- 11. Serialization & The pickle Module -->
-      <div class="section">
-        <h2>📖 Part 4 — Serialization & The pickle Module</h2>
-        <p><strong>Serialization</strong> is the process of converting a complex Python memory object (like list, dict, custom class instances) into a byte stream to be stored on disk or transmitted. In Python, this is called <strong>Pickling</strong>. The reverse process is called <strong>Unpickling</strong>.</p>
         
-        <h3 style="margin-top:15px;">Pickle Operations Matrix</h3>
+        <p style="margin-top:10px;">The <code>"wb"</code> mode means <strong>Write Binary</strong>. The <code>"rb"</code> mode means <strong>Read Binary</strong>.</p>
+      </div>
+
+      <!-- 6. Pickle Module -->
+      <div class="section">
+        <h2>📖 Part 2 — The Pickle Module</h2>
+        <p>Python has a built-in assistant tool named <code>pickle</code> that handles the freezing and thawing of variables for us!</p>
+        
+        <h3 style="margin-top:15px;">Simple Pickle Commands</h3>
         <table class="styled-table">
-          <tr><th>Function</th><th>Behavior</th></tr>
-          <tr><td><code>pickle.dump(obj, file)</code></td><td>Serializes object directly to an open binary file.</td></tr>
-          <tr><td><code>pickle.load(file)</code></td><td>Deserializes object from an open binary file.</td></tr>
-          <tr><td><code>pickle.dumps(obj)</code></td><td>Serializes object to a bytes object in memory.</td></tr>
-          <tr><td><code>pickle.loads(bytes_obj)</code></td><td>Deserializes object from a bytes object in memory.</td></tr>
+          <tr><th>Command</th><th>What It Does</th></tr>
+          <tr><td><code>pickle.dump(obj, file)</code></td><td>Saves (dumps) a variable into an open file.</td></tr>
+          <tr><td><code>pickle.load(file)</code></td><td>Loads a variable back from a file.</td></tr>
         </table>
-      </div>
 
-      <!-- 12. Serializing Built-in Objects -->
-      <div class="section">
-        <h2>📖 Part 5 — Serializing Lists, Dictionaries & Nested Objects</h2>
-        <p>Let's save and load built-in Python structures:</p>
+        <h3 style="margin-top:20px;">Code Example: Freezing a Dictionary</h3>
         <div class="code-container">
           <pre class="code-block"><code>import pickle
 
-# Serializing a nested dictionary structure
-player_profile = {
-    "username": "CodingNinja",
-    "level": 42,
-    "inventory": ["sword", "shield", "health_potion"],
-    "stats": {"hp": 100, "mana": 50}
-}
+# Our player stats dict
+player = {"name": "CodingNinja", "level": 10, "coins": 250}
 
-# Save profile to file
-with open("save.pkl", "wb") as f:
-    pickle.dump(player_profile, f)
-print("Data pickled successfully!")
+# Save it to a file
+with open("player_save.pkl", "wb") as f:
+    pickle.dump(player, f)
+print("Game stats saved successfully!")
 
-# Load profile back
-with open("save.pkl", "rb") as f:
-    loaded_profile = pickle.load(f)
-print(f"Loaded Profile: {loaded_profile['username']} (Level {loaded_profile['level']})")</code></pre>
+# Load it back
+with open("player_save.pkl", "rb") as f:
+    loaded_player = pickle.load(f)
+print(f"Welcome back, {loaded_player['name']}!")</code></pre>
         </div>
       </div>
 
-      <!-- 13. Serializing Custom Classes -->
-      <div class="section">
-        <h2>📖 Part 6 — Serializing Custom Classes</h2>
-        <p>Pickle can save full instances of custom defined classes. When unpickled, Python restores both the instance attributes and the class methods!</p>
-        <div class="code-container">
-          <pre class="code-block"><code>import pickle
-
-class Robot:
-    def __init__(self, name, model):
-        self.name = name
-        self.model = model
-        self.battery = 100
-
-    def charge(self):
-        self.battery = 100
-        return f"{self.name} charged!"
-
-# Create instance
-r1 = Robot("RoboCore", "RX-7")
-
-# Pickle custom object
-with open("robot.pkl", "wb") as f:
-    pickle.dump(r1, f)
-
-# Unpickle custom object
-with open("robot.pkl", "rb") as f:
-    loaded_robot = pickle.load(f)
-
-print(loaded_robot.name) # RoboCore
-print(loaded_robot.charge()) # RoboCore charged!</code></pre>
-        </div>
-      </div>
-
-      <!-- 14. Pickle Security Risks -->
+      <!-- 7. Security warning -->
       <div class="callout callout-warn">
         <div class="callout-text">
-          <strong>🚨 CRITICAL: Pickle Security Risks & Remote Code Execution (RCE)</strong>
-          <p>Never, EVER unpickle untrusted data! The <code>pickle</code> module can execute arbitrary shell commands during deserialization using custom <code>__reduce__</code> methods. Here is a demonstration of how a malicious payload runs code when loaded:</p>
-          <pre style="background:#451A1A; color:#FFC6C6; padding:10px; border-radius:6px; margin-top:5px; font-family:monospace; font-size:12px;">
-import pickle
-import os
-
-class Malicious:
-    def __reduce__(self):
-        # Command to run calculator on windows when unpickled!
-        return (os.system, ('calc.exe',))
-
-# If anyone runs pickle.loads() on this bytes stream, calc opens!
-payload = pickle.dumps(Malicious())
-</pre>
-          <p style="margin-top:10px;"><strong>Rule of Thumb:</strong> Only load pickles created by your own application. For storing user-submitted profiles, prefer secure alternatives like JSON or YAML.</p>
+          <strong>⚠️ Pip's Safety Warning: Don't Open Strange Packages!</strong>
+          <p>Only load pickle files that you created yourself! If you download a pickle file from an untrusted source, it can run sneaky commands (like opening applications on your computer without your permission) when you run <code>pickle.load()</code>. Keep it safe!</p>
         </div>
       </div>
 
-      <!-- 15. Common Errors -->
-      <div class="callout callout-warn">
-        <div class="callout-text">
-          <strong>⚠️ Common Errors & Troubleshooting:</strong>
-          <ul style="margin-left: 20px; font-size: 13.5px; margin-top: 5px;">
-            <li><strong>TypeError: write() argument must be str, not bytes:</strong> Occurs when opening file in text mode (<code>"w"</code>) but writing bytes. <br><span style='color:var(--green); font-weight:600;'>Solution:</span> Add the <code>"b"</code> mode flag (<code>"wb"</code>).</li>
-            <li><strong>AttributeError: Can't get attribute 'MyClass':</strong> Occurs when trying to unpickle a custom class instance in a script that doesn't have that class definition imported or declared. <br><span style='color:var(--green); font-weight:600;'>Solution:</span> Make sure class definitions are imported or declared before unpickling.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 16. Live Coding & Projects -->
+      <!-- 8. Mini Project -->
       <div class="section" style="border-left-color: var(--violet);">
-        <h2>🛠️ Mini Project 1: Save Game System</h2>
-        <p>Save and restore a player profile configuration structure with items, HP, levels, and coordinates.</p>
+        <h2>🛠️ Mini Project: Game Save System</h2>
+        <p>Let's make a simple save system for a game character:</p>
         <div class="code-container">
           <pre class="code-block"><code>import pickle
 from pathlib import Path
 
+# Create a class to represent our player
 class Player:
     def __init__(self, name):
         self.name = name
         self.hp = 100
         self.level = 1
-        self.pos = (0, 0)
-        self.inventory = ["Wood Sword", "Health Potion"]
 
-    def save_state(self, filename="savegame.pkl"):
-        with open(filename, "wb") as f:
+    def save(self):
+        with open("save.pkl", "wb") as f:
             pickle.dump(self, f)
-        print("Game Saved!")
+        print("Progress saved!")
 
-    @staticmethod
-    def load_state(filename="savegame.pkl"):
-        if not Path(filename).exists():
-            print("No save game found. Creating new player...")
-            return None
-        with open(filename, "rb") as f:
-            player = pickle.load(f)
-            print("Game Loaded successfully!")
-            return player
-
-# Test run
+# Create Emon and raise level
 p = Player("Emon")
 p.level = 5
-p.pos = (15, 23)
-p.save_state()
+p.save() # Saves the player state to disk!
 
-loaded_p = Player.load_state()
-if loaded_p:
-    print(f"Player: {loaded_p.name}, Level: {loaded_p.level}, Position: {loaded_p.pos}")</code></pre>
+# Reload later
+if Path("save.pkl").exists():
+    with open("save.pkl", "rb") as f:
+        loaded_p = pickle.load(f)
+    print(f"Loaded: {loaded_p.name} (Level {loaded_p.level})")</code></pre>
         </div>
       </div>
 
-      <!-- Mini Project 2 -->
-      <div class="section" style="border-left-color: var(--indigo);">
-        <h2>🛠️ Mini Project 2: Binary Contact Manager</h2>
-        <p>An interactive CLI contacts manager using a dictionary pickled to a local database file.</p>
-        <div class="code-container">
-          <pre class="code-block"><code>import pickle
-from pathlib import Path
-
-DB_FILE = "contacts.pkl"
-
-def load_contacts():
-    if not Path(DB_FILE).exists():
-        return {}
-    with open(DB_FILE, "rb") as f:
-        return pickle.load(f)
-
-def save_contacts(contacts):
-    with open(DB_FILE, "wb") as f:
-        pickle.dump(contacts, f)
-
-def show_contacts():
-    contacts = load_contacts()
-    if not contacts:
-        print("No contacts found.")
-        return
-    for name, phone in contacts.items():
-        print(f"👤 {name} - Phone: {phone}")
-
-# Quick CLI operations
-contacts = load_contacts()
-contacts["Emon"] = "+8801700000000"
-contacts["Pip"] = "+1234567890"
-save_contacts(contacts)
-print("
-Saved Contact list:")
-show_contacts()</code></pre>
-        </div>
-      </div>
-
-      <!-- 17. Practice Exercises -->
+      <!-- 9. Practice Exercises -->
       <div class="quiz-container">
-        <h3>✏️ Practice Exercises (20 Minutes)</h3>
+        <h3>✏️ Fun Practice Exercises (15 Minutes)</h3>
         <ul style="margin-left: 20px; line-height: 1.8;">
-          <li><strong>Exercise 1:</strong> Serialize a list of integers to a byte stream and back using <code>dumps()</code> and <code>loads()</code>.</li>
-          <li><strong>Exercise 2:</strong> Open a file in binary append mode (<code>"ab"</code>) and append three bytes: <code>b''</code>.</li>
-          <li><strong>Exercise 3:</strong> Save a tuple representing 2D grid dimensions to a file named <code>grid.pkl</code>.</li>
-          <li><strong>Exercise 4:</strong> Write a custom class <code>Vehicle</code> with speed and model parameters, pickle its instance, and load it back.</li>
-          <li><strong>Exercise 5:</strong> Try unpickling a dummy malicious string. Capture the <code>UnpicklingError</code> safely.</li>
+          <li><strong>Exercise 1:</strong> Try encoding a string like "Apple" using <code>.encode("utf-8")</code> and print the output bytes.</li>
+          <li><strong>Exercise 2:</strong> Open a file in binary mode and write your name using the <code>b"..."</code> notation.</li>
+          <li><strong>Exercise 3:</strong> Save a list of your favorite games <code>["Minecraft", "Roblox"]</code> to a file named <code>games.pkl</code> using pickle.</li>
+          <li><strong>Exercise 4:</strong> Read the list back from <code>games.pkl</code> and print it out.</li>
         </ul>
       </div>
 
-      <!-- 18. Homework -->
+      <!-- Homework -->
       <div class="section" style="border-left-color: var(--green);">
-        <h2>🏠 Homework Assignment: save_game_editor.py</h2>
-        <p>Write a program that loads a serialized game character pickle file, prompts the user to edit their level, hp, or stats, and serializes the modified attributes back to the save game database file.</p>
+        <h2>🏠 Homework: my_pet.py</h2>
+        <p>Create a Pet class with name and hunger levels. Write a loop asking the user to feed the pet, play with it, save its state, or reload its state from a file named <code>pet.pkl</code>.</p>
       </div>
 
-      <!-- 19. Interview Questions -->
-      <div class="quiz-container" style="border-left-color: var(--indigo);">
-        <h3>🗣️ Interview Questions</h3>
-        <ol style="margin-left: 20px; line-height: 1.8;">
-          <li><strong>What is serialization?</strong> (Converting memory object structures into byte streams for storage or transmission.)</li>
-          <li><strong>Why should you never unpickle untrusted data?</strong> (The unpickler can trigger arbitrary remote code execution via custom reduce directives.)</li>
-          <li><strong>What is the difference between pickle.dump() and pickle.dumps()?</strong> (dump writes to an open file stream; dumps returns a serialized bytes object in memory.)</li>
-          <li><strong>How do you read a binary file from a specific position?</strong> (Use file modes containing <code>b</code>, then use <code>seek(pos)</code>.)</li>
-        </ol>
-      </div>
-
-      <!-- 20. Review Quiz -->
+      <!-- 10. Review Quiz -->
       <div class="quiz-container">
-        <h3>❓ Review Quiz (MCQs & Short Questions)</h3>
+        <h3>❓ Review Quiz</h3>
         <div class="q-item">
-          <div class="q-num">MCQ 1</div>
-          <div class="q-text">Which of the following is NOT a valid binary file opening mode?</div>
+          <div class="q-num">Question 1</div>
+          <div class="q-text">Which file mode writes binary data?</div>
           <div class="quiz-options">
-            <div class="quiz-option" onclick="checkQuizOption(this, false, 'rb+ is valid binary read/write mode')">a) rb+</div>
-            <div class="quiz-option" onclick="checkQuizOption(this, false, 'wb is valid write binary mode')">b) wb</div>
-            <div class="quiz-option" data-correct="true" onclick="checkQuizOption(this, true, 'Correct! wx is not a valid standard binary file mode combination.')">c) wx</div>
-            <div class="quiz-option" onclick="checkQuizOption(this, false, 'ab is append binary mode')">d) ab</div>
+            <div class="quiz-option" onclick="checkQuizOption(this, false, 'w is for text writing')">a) w</div>
+            <div class="quiz-option" data-correct="true" onclick="checkQuizOption(this, true, 'Correct! wb stands for Write Binary.')">b) wb</div>
+            <div class="quiz-option" onclick="checkQuizOption(this, false, 'r is for text reading')">c) r</div>
           </div>
         </div>
       </div>
@@ -2351,7 +2099,7 @@ show_contacts()</code></pre>
       <!-- W3Schools exercise -->
       <div class="w3-exercise-card">
         <h4>Exercise:</h4>
-        <p>Complete the code to import pickle and write data to a file:</p>
+        <p>Complete the code to import pickle and save data:</p>
         <div class="w3-exercise-box">
           <code>import <input type="text" class="w3-exercise-input" data-answer="pickle" style="width: 60px;">; pickle.<input type="text" class="w3-exercise-input" data-answer="dump" style="width: 50px;">(obj, f)</code>
         </div>
@@ -2362,7 +2110,7 @@ show_contacts()</code></pre>
       <div class="callout callout-info" style="margin-top: 20px;">
         <div class="callout-text">
           <strong>⏭️ Preview of Next Class:</strong>
-          <p>In Class 05, we will explore structured file formatting using JSON (JavaScript Object Notation) and CSV (Comma Separated Values) structures for APIs and spreadsheets!</p>
+          <p>In Class 05, we will explore JSON and CSV files—special formats for saving data like spreadsheets!</p>
         </div>
       </div>
 
@@ -2384,16 +2132,16 @@ show_contacts()</code></pre>
     <div class="content">
       <!-- Stats Bar -->
       <div class="stats-bar">
-        <div class="stats-item">Difficulty: Intermediate</div>
+        <div class="stats-item">Difficulty: ⭐⭐☆☆☆ Easy & Fun!</div>
         <div class="stats-item">⏱️ Duration: 2 Hours (120 min)</div>
-        <div class="stats-item">Prerequisites: Python Dictionaries, File Writing, Loops</div>
+        <div class="stats-item">Prerequisites: Python Dictionaries, Loops</div>
       </div>
       
       <!-- Mascot Tip for ch05 -->
       <div class="mascot-box">
         <div class="mascot-avatar">🐍</div>
         <div class="mascot-bubble">
-          <strong>Pip the Python:</strong> Welcome back! Binary data is nice, but JSON is the universal language of APIs and web servers, while CSV is the default language of spreadsheets like Excel! Today we'll learn to handle both formats cleanly!
+          <strong>Pip the Python:</strong> Hey kids! JSON is like structured notes that computers and webs exchange, while CSV is just a spreadsheet (like Excel) split by commas. Today we'll learn to handle both formats easily!
         </div>
       </div>
 
@@ -2401,290 +2149,190 @@ show_contacts()</code></pre>
       <div class="section" style="border-left-color: var(--indigo);">
         <h2>📋 Class Information</h2>
         <table class="styled-table">
-          <tr><th>Meta Details</th><th>Value</th></tr>
-          <tr><td>Class Number</td><td>Class 05</td></tr>
-          <tr><td>Module</td><td>Module 1: File Handling & Essentials</td></tr>
-          <tr><td>Topic</td><td>JSON & CSV Processing</td></tr>
-          <tr><td>Duration</td><td>2 Hours (120 Minutes)</td></tr>
-          <tr><td>Difficulty</td><td>Intermediate</td></tr>
-          <tr><td>Prerequisites</td><td>Dictionaries, Lists, Files I/O Basics</td></tr>
-          <tr><td>Required Software</td><td>Python 3.12+, VS Code, Terminal</td></tr>
+          <tr><th>What We Will Use</th><th>Details</th></tr>
+          <tr><td>Topic</td><td>JSON (Web lists) and CSV (Spreadsheets) in Python</td></tr>
+          <tr><td>Duration</td><td>2 Hours (Simple hands-on exercises)</td></tr>
+          <tr><td>Modules</td><td><code>json</code> and <code>csv</code> (both built-in)</td></tr>
         </table>
       </div>
 
       <!-- 2. Learning Objectives -->
       <div class="section">
         <h2>📘 Learning Objectives</h2>
-        <p>By the end of this class, students will be able to:</p>
+        <p>By the end of this class, you will be able to:</p>
         <ul>
-          <li>Explain what JSON is and why it's the standard for modern APIs.</li>
-          <li>Translate Python data types to JSON format and vice-versa.</li>
-          <li>Use <code>json.dumps()</code>, <code>json.loads()</code>, <code>json.dump()</code>, and <code>json.load()</code>.</li>
-          <li>Read structured text data from external Web APIs.</li>
-          <li>Explain the structure of comma-separated (CSV) spreadsheets.</li>
-          <li>Read and write CSVs using both standard <code>csv.reader/writer</code> and <code>csv.DictReader/DictWriter</code>.</li>
-          <li>Build an interactive Student Grade Database and an Employee records system.</li>
+          <li>🎈 Explain what JSON and CSV files are in simple words.</li>
+          <li>🎈 Convert Python dictionaries to JSON text and back.</li>
+          <li>🎈 Save data directly into a <code>.json</code> file.</li>
+          <li>🎈 Read and write spreadsheet rows using Python's <code>csv</code> tool.</li>
+          <li>🎈 Build a simple Student grade list and Employee listing manager!</li>
         </ul>
       </div>
 
       <!-- 3. What is JSON? -->
       <div class="section">
         <h2>📖 Part 1 — What is JSON?</h2>
-        <p><strong>JSON</strong> (JavaScript Object Notation) is a lightweight, human-readable data interchange format. It is language-independent, meaning Python, JavaScript, Java, and C++ can all read and write it easily.</p>
+        <p><strong>JSON</strong> stands for JavaScript Object Notation. Think of it as a **standard text format** used by web servers and apps to trade lists of variables.</p>
         
-        <h3 style="margin-top:15px;">JSON Syntax Rules</h3>
-        <ul>
-          <li>Data resides in name/value pairs: <code>"key": value</code></li>
-          <li>Keys must be double-quoted strings (e.g. <code>"name"</code>, not <code>'name'</code>).</li>
-          <li>Objects are enclosed in curly braces <code>{}</code>.</li>
-          <li>Arrays (lists) are enclosed in square brackets <code>[]</code>.</li>
-        </ul>
+        <div class="analogy-card" style="margin-top:15px;">
+          <h4>🧠 The Shopping List Analogy</h4>
+          <p>JSON is just like a shopping list written with clear label tags:</p>
+          <pre style="background:var(--bg); border:1px solid var(--border-color); padding:10px; border-radius:6px; font-family:monospace; font-size:12px;">
+{
+    "name": "Emon",
+    "level": 4,
+    "skills": ["Coding", "Gaming"]
+}
+</pre>
+          <p>Keys (like <code>"name"</code>) must always be wrapped in double quotes. Values can be text, numbers, or lists!</p>
+        </div>
       </div>
 
       <!-- 4. Python Dictionaries to JSON -->
       <div class="section">
-        <h2>📖 Part 2 — Python Dictionary ↔ JSON Mapping</h2>
-        <p>Python's built-in <code>json</code> module provides serialization operations for JSON strings and files.</p>
+        <h2>📖 Part 2 — Python Dictionaries ↔ JSON</h2>
+        <p>We use the <code>json</code> module to translate between dictionaries and JSON strings:</p>
         <table class="styled-table">
-          <tr><th>Python Structure</th><th>JSON Equivalent</th></tr>
-          <tr><td><code>dict</code></td><td>Object (<code>{}</code>)</td></tr>
-          <tr><td><code>list, tuple</code></td><td>Array (<code>[]</code>)</td></tr>
-          <tr><td><code>str</code></td><td>String (<code>""</code>)</td></tr>
-          <tr><td><code>int, float</code></td><td>Number</td></tr>
-          <tr><td><code>True, False</code></td><td><code>true, false</code></td></tr>
-          <tr><td><code>None</code></td><td><code>null</code></td></tr>
+          <tr><th>Function</th><th>What It Does</th></tr>
+          <tr><td><code>json.dumps(dict)</code></td><td>Translates dictionary to a JSON String.</td></tr>
+          <tr><td><code>json.loads(string)</code></td><td>Translates a JSON String back to a dictionary.</td></tr>
         </table>
 
-        <h3 style="margin-top:20px;">Code Example: Serialization</h3>
+        <h3 style="margin-top:20px;">Code Example: Translation</h3>
         <div class="code-container">
           <pre class="code-block"><code>import json
 
-# Python dictionary
-user_info = {
-    "name": "Emon",
-    "is_active": True,
-    "skills": ["Python", "HTML"],
-    "certification_count": None
-}
+# Python Dictionary
+student = {"name": "Emon", "age": 15, "pass": True}
 
 # Convert dict to JSON string (dumps)
-json_str = json.dumps(user_info, indent=4)
-print(json_str)
-# Output:
-# {
-#     "name": "Emon",
-#     "is_active": true,
-#     "skills": ["Python", "HTML"],
-#     "certification_count": null
-# }
+json_string = json.dumps(student, indent=4)
+print(json_string)
 
-# Parse JSON string back to dict (loads)
-data = json.loads(json_str)
-print(data["name"]) # Emon</code></pre>
+# Convert JSON string back to dict (loads)
+new_dict = json.loads(json_string)
+print(new_dict["name"]) # Output: Emon</code></pre>
         </div>
       </div>
 
       <!-- 5. Reading and Writing JSON Files -->
       <div class="section">
-        <h2>📖 Part 3 — Reading and Writing JSON Files</h2>
-        <p>Use <code>dump()</code> and <code>load()</code> to persist data directly to filesystem files:</p>
+        <h2>📖 Part 3 — JSON Files</h2>
+        <p>Use <code>json.dump()</code> to save directly to a file, and <code>json.load()</code> to read from a file:</p>
         <div class="code-container">
           <pre class="code-block"><code>import json
 
-config = {"theme": "dark", "volume": 80, "autosave": True}
+scores = {"level1": 50, "level2": 95}
 
-# Save configuration file (dump)
-with open("config.json", "w") as f:
-    json.dump(config, f, indent=4)
+# Save dict to JSON file
+with open("scores.json", "w") as f:
+    json.dump(scores, f, indent=4)
 
-# Load configuration file (load)
-with open("config.json", "r") as f:
-    loaded_config = json.load(f)
-print(f"Loaded Volume: {loaded_config['volume']}%")</code></pre>
+# Load dict from JSON file
+with open("scores.json", "r") as f:
+    loaded_scores = json.load(f)
+print(loaded_scores["level2"]) # Output: 95</code></pre>
         </div>
       </div>
 
-      <!-- 6. Reading JSON from Web APIs -->
+      <!-- 6. CSV Files Basics -->
       <div class="section">
-        <h2>📖 Part 4 — Reading JSON from APIs</h2>
-        <p>In real-world applications, Python frequently queries server APIs to fetch JSON data. Let's see a mock API fetching demonstration using Python's standard library:</p>
-        <div class="code-container">
-          <pre class="code-block"><code>import urllib.request
-import json
-
-# Fetching list of mock todos from JSONPlaceholder
-url = "https://jsonplaceholder.typicode.com/todos/1"
-
-try:
-    with urllib.request.urlopen(url) as response:
-        html = response.read().decode('utf-8')
-        todo = json.loads(html)
-        print(f"Title: {todo['title']}")
-        print(f"Completed Status: {todo['completed']}")
-except Exception as e:
-    print(f"API Error: {e}")</code></pre>
-        </div>
-      </div>
-
-      <!-- 7. CSV Basics & Reading/Writing -->
-      <div class="section">
-        <h2>📖 Part 5 — Comma Separated Values (CSV) Basics</h2>
-        <p>A <strong>CSV</strong> (Comma Separated Values) file stores tabular spreadsheet data in plain text, separating data columns using commas (or other delimiters like semicolons).</p>
+        <h2>📖 Part 4 — CSV Spreadsheets</h2>
+        <p><strong>CSV</strong> stands for Comma Separated Values. It's just a raw text file where data columns are separated by commas. You can open CSV files directly in Microsoft Excel as a spreadsheet!</p>
         
-        <h3 style="margin-top:15px;">Reading CSVs with csv.reader</h3>
+        <h3 style="margin-top:15px;">Reading and Writing CSV files</h3>
         <div class="code-container">
           <pre class="code-block"><code>import csv
 
-# Writing to CSV file
-with open("students.csv", "w", newline="") as f:
+# Save a CSV spreadsheet
+with open("users.csv", "w", newline="") as f:
     writer = csv.writer(f)
-    writer.writerow(["Name", "Grade", "City"])
-    writer.writerow(["John", "A", "New York"])
-    writer.writerow(["Sara", "B", "London"])
+    writer.writerow(["Name", "Highscore"]) # Header
+    writer.writerow(["John", "450"])
+    writer.writerow(["Sara", "720"])
 
-# Reading from CSV file
-with open("students.csv", "r") as f:
+# Read a CSV spreadsheet
+with open("users.csv", "r") as f:
     reader = csv.reader(f)
     for row in reader:
-        print(row)
-        # Output: ['Name', 'Grade', 'City'] etc.</code></pre>
+        print(row) # Output: ['Name', 'Highscore'] then ['John', '450'] etc.</code></pre>
         </div>
       </div>
 
-      <!-- 8. DictReader & DictWriter -->
+      <!-- 7. DictReader & DictWriter -->
       <div class="section">
-        <h2>📖 Part 6 — DictReader and DictWriter</h2>
-        <p>Using <code>csv.DictReader</code> and <code>csv.DictWriter</code> is highly recommended because they parse each row directly into Python dictionaries, mapping columns automatically to keys based on the header row.</p>
+        <h2>📖 DictReader & DictWriter (Easiest way to read CSVs)</h2>
+        <p>Using <code>csv.DictReader</code> lets us read spreadsheet columns as dictionaries, mapping headings automatically to keys:</p>
         <div class="code-container">
           <pre class="code-block"><code>import csv
 
-# Writing with DictWriter
-with open("employees.csv", "w", newline="") as f:
-    headers = ["EmpID", "Name", "Role"]
-    writer = csv.DictWriter(f, fieldnames=headers)
-    writer.writeheader()
-    writer.writerow({"EmpID": "101", "Name": "Alice", "Role": "Developer"})
-    writer.writerow({"EmpID": "102", "Name": "Bob", "Role": "Designer"})
-
-# Reading with DictReader
-with open("employees.csv", "r") as f:
+# Reading rows as dictionaries
+with open("users.csv", "r") as f:
     reader = csv.DictReader(f)
     for row in reader:
-        print(f"Employee {row['Name']} works as a {row['Role']}")</code></pre>
+        # We can read columns directly by their header name!
+        print(f"Player {row['Name']} has score {row['Highscore']}")</code></pre>
         </div>
       </div>
 
-      <!-- 9. Filtering and Updating CSVs -->
-      <div class="section">
-        <h2>📖 Part 7 — Filtering and Updating CSV Data</h2>
-        <p>To update or filter database columns in CSVs, we read rows into memory, perform edits, and rewrite them entirely:</p>
-        <div class="code-container">
-          <pre class="code-block"><code>import csv
-
-# Filtering out records with B grade
-valid_students = []
-with open("students.csv", "r") as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        if row["Grade"] == "A":
-            valid_students.append(row)
-
-print("A Grade Students:", valid_students)</code></pre>
-        </div>
-      </div>
-
-      <!-- 10. Live Projects -->
+      <!-- 8. Mini Project -->
       <div class="section" style="border-left-color: var(--violet);">
-        <h2>🛠️ Mini Project 1: Student Grade Database (JSON)</h2>
-        <p>Create a simple application to record students, assign marks, and save profiles using JSON.</p>
+        <h2>🛠️ Mini Project: Student Database (JSON)</h2>
+        <p>Let's make a simple student records saver using JSON:</p>
         <div class="code-container">
           <pre class="code-block"><code>import json
 from pathlib import Path
 
-DB = "student_db.json"
+DB_FILE = "students.json"
 
-def load_db():
-    if not Path(DB).exists():
-        return {}
-    with open(DB, "r") as f:
-        return json.load(f)
-
-def save_db(data):
-    with open(DB, "w") as f:
+def add_student(name, grade):
+    # Load database
+    data = {}
+    if Path(DB_FILE).exists():
+        with open(DB_FILE, "r") as f:
+            data = json.load(f)
+    
+    # Add new record
+    data[name] = {"grade": grade}
+    
+    # Save back
+    with open(DB_FILE, "w") as f:
         json.dump(data, f, indent=4)
+    print(f"Record for {name} saved!")
 
-# Operations demo
-db = load_db()
-db["1001"] = {"name": "Sara", "scores": {"math": 95, "science": 92}}
-save_db(db)
-print("Student database updated successfully!")</code></pre>
+# Save records
+add_student("Alex", "A+")
+add_student("Diana", "B")</code></pre>
         </div>
       </div>
 
-      <!-- Project 2 -->
-      <div class="section" style="border-left-color: var(--indigo);">
-        <h2>🛠️ Mini Project 2: Employee Records Manager (CSV)</h2>
-        <p>Manage employee listings, print department lists, and filter salaries using CSV spreadsheets.</p>
-        <div class="code-container">
-          <pre class="code-block"><code>import csv
-from pathlib import Path
-
-FILE = "employees_db.csv"
-
-def add_employee(emp_id, name, department):
-    file_exists = Path(FILE).exists()
-    with open(FILE, "a", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["EmpID", "Name", "Department"])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({"EmpID": emp_id, "Name": name, "Department": department})
-
-# Test writes
-add_employee("E01", "Alex", "Engineering")
-add_employee("E02", "Diana", "Marketing")
-print("Employees saved to CSV database successfully!")</code></pre>
-        </div>
-      </div>
-
-      <!-- 11. Practice Exercises -->
+      <!-- 9. Practice Exercises -->
       <div class="quiz-container">
-        <h3>✏️ Practice Exercises (20 Minutes)</h3>
+        <h3>✏️ Practice Exercises (15 Minutes)</h3>
         <ul style="margin-left: 20px; line-height: 1.8;">
-          <li><strong>Exercise 1:</strong> Convert a nested list representing matrices to a JSON array string.</li>
-          <li><strong>Exercise 2:</strong> Open <code>config.json</code>, verify if the key <code>volume</code> exists, and modify its value to <code>100</code>.</li>
-          <li><strong>Exercise 3:</strong> Write a script using <code>csv.writer</code> to record 5 items with prices in <code>items.csv</code>.</li>
-          <li><strong>Exercise 4:</strong> Read <code>items.csv</code> using <code>csv.DictReader</code> and count the total valuation of products.</li>
+          <li><strong>Exercise 1:</strong> Try converting the list <code>[10, 20, 30]</code> to a JSON string using <code>dumps()</code> and print it.</li>
+          <li><strong>Exercise 2:</strong> Save a dictionary <code>{"item": "apple", "price": 1.2}</code> to a file named <code>fruit.json</code>.</li>
+          <li><strong>Exercise 3:</strong> Write a script that writes three names and ages to a CSV file named <code>friends.csv</code>.</li>
+          <li><strong>Exercise 4:</strong> Read <code>friends.csv</code> and print out only the names!</li>
         </ul>
       </div>
 
-      <!-- 12. Homework -->
+      <!-- Homework -->
       <div class="section" style="border-left-color: var(--green);">
-        <h2>🏠 Homework Assignment: currency_converter.py</h2>
-        <p>Write a script that queries a mock exchange rate API (or parses a local mock JSON database of conversion rates), accepts input currency amounts, and calculates converted outputs.</p>
+        <h2>🏠 Homework: item_tracker.py</h2>
+        <p>Create a Python script that asks the user to enter item names and quantities, and saves them to a CSV spreadsheet named <code>inventory.csv</code> using DictWriter.</p>
       </div>
 
-      <!-- 13. Interview Questions -->
-      <div class="quiz-container" style="border-left-color: var(--indigo);">
-        <h3>🗣️ Interview Questions</h3>
-        <ol style="margin-left: 20px; line-height: 1.8;">
-          <li><strong>What is the difference between json.dump() and json.dumps()?</strong> (dump serializes data into a file object; dumps serializes data to a string in memory.)</li>
-          <li><strong>Why should you use DictReader instead of csv.reader?</strong> (DictReader maps column headers to row values automatically as dictionaries, making indexing robust.)</li>
-          <li><strong>What is pretty printing in JSON?</strong> (Structuring output using custom indentation parameters like <code>indent=4</code> to make it readable.)</li>
-          <li><strong>What error occurs when parsing an invalid JSON string?</strong> (A <code>json.JSONDecodeError</code> exception.)</li>
-        </ol>
-      </div>
-
-      <!-- 14. MCQ Review Quiz -->
+      <!-- 10. Review Quiz -->
       <div class="quiz-container">
-        <h3>❓ Review Quiz (MCQs & Short Questions)</h3>
+        <h3>❓ Review Quiz</h3>
         <div class="q-item">
-          <div class="q-num">MCQ 1</div>
-          <div class="q-text">Which argument in json.dump() makes the output readable with tabs/spaces?</div>
+          <div class="q-num">Question 1</div>
+          <div class="q-text">Which of these is used to convert JSON string to a Python dictionary?</div>
           <div class="quiz-options">
-            <div class="quiz-option" onclick="checkQuizOption(this, false, 'sort_keys orders object key names alphabetically')">a) sort_keys</div>
-            <div class="quiz-option" data-correct="true" onclick="checkQuizOption(this, true, 'Correct! indent defines the number of spaces used for block spacing.')">b) indent</div>
-            <div class="quiz-option" onclick="checkQuizOption(this, false, 'separators controls character separations')">c) separators</div>
-            <div class="quiz-option" onclick="checkQuizOption(this, false, 'skipkeys bypasses invalid types')">d) skipkeys</div>
+            <div class="quiz-option" onclick="checkQuizOption(this, false, 'dumps converts dictionary to JSON string')">a) json.dumps()</div>
+            <div class="quiz-option" data-correct="true" onclick="checkQuizOption(this, true, 'Correct! json.loads() loads a JSON string back to dictionary.')">b) json.loads()</div>
+            <div class="quiz-option" onclick="checkQuizOption(this, false, 'dump saves JSON directly to file')">c) json.dump()</div>
           </div>
         </div>
       </div>
@@ -2703,7 +2351,7 @@ print("Employees saved to CSV database successfully!")</code></pre>
       <div class="callout callout-info" style="margin-top: 20px;">
         <div class="callout-text">
           <strong>⏭️ Preview of Next Class:</strong>
-          <p>In Class 06, we will build our first major course project: a CLI Student Management System integrating folders, text files, pickles, and CSV databases!</p>
+          <p>In Class 06, we will build our first major project: a CLI Student Management System integrating folders, text files, pickles, and CSV databases!</p>
         </div>
       </div>
 
