@@ -1837,7 +1837,7 @@ while True:
     <div class="content">
       <!-- Stats Bar -->
       <div class="stats-bar">
-        <div class="stats-item">Difficulty: Intermediate</div>
+        <div class="stats-item">Difficulty: ⭐⭐⭐☆☆ Beginner → Intermediate</div>
         <div class="stats-item">⏱️ Duration: 2 Hours (120 min)</div>
         <div class="stats-item">Prerequisites: File Handling Basics, Lists & Dictionaries, Custom Classes</div>
       </div>
@@ -1857,11 +1857,12 @@ while True:
           <tr><th>Meta Details</th><th>Value</th></tr>
           <tr><td>Class Number</td><td>Class 04</td></tr>
           <tr><td>Module</td><td>Module 1: File Handling & Essentials</td></tr>
-          <tr><td>Topic</td><td>Binary Files & Serialization (Pickle)</td></tr>
-          <tr><td>Duration</td><td>2 Hours (120 Minutes)</td></tr>
-          <tr><td>Difficulty</td><td>Intermediate</td></tr>
-          <tr><td>Prerequisites</td><td>File Handling Basics, Lists, Dictionaries, OOP Custom Classes</td></tr>
-          <tr><td>Required Software</td><td>Python 3.12+, VS Code, Terminal</td></tr>
+          <tr><td>Topic</td><td>Binary Files & Serialization</td></tr>
+          <tr><td>Duration</td><td>2 Hours</td></tr>
+          <tr><td>Practical</td><td>Yes</td></tr>
+          <tr><td>Mini Project</td><td>Save Game & Contact Manager</td></tr>
+          <tr><td>Required Modules</td><td>pickle</td></tr>
+          <tr><td>Required Knowledge</td><td>Text Files, File Modes, Variables, Functions</td></tr>
         </table>
       </div>
 
@@ -1870,13 +1871,16 @@ while True:
         <h2>📘 Learning Objectives</h2>
         <p>By the end of this class, students will be able to:</p>
         <ul>
-          <li>Explain the differences between text files and binary files.</li>
-          <li>Understand bytes, character encodings, and binary data representations.</li>
-          <li>Open files in binary modes (<code>rb</code>, <code>wb</code>, <code>ab</code>, <code>rb+</code>, <code>wb+</code>).</li>
-          <li>Serialize and deserialize Python objects using the <code>pickle</code> module.</li>
-          <li>Save game configurations, custom classes, and nested structures to disk.</li>
-          <li>Recognize and mitigate Pickle security risks.</li>
-          <li>Build an interactive Save Game System and a CLI Contact Manager.</li>
+          <li>✅ Understand binary files</li>
+          <li>✅ Explain the difference between text and binary files</li>
+          <li>✅ Understand bytes</li>
+          <li>✅ Open binary files correctly</li>
+          <li>✅ Serialize Python objects</li>
+          <li>✅ Restore Python objects</li>
+          <li>✅ Understand Pickle</li>
+          <li>✅ Understand Pickle security</li>
+          <li>✅ Save Python classes directly</li>
+          <li>✅ Build real save systems</li>
         </ul>
       </div>
 
@@ -1884,58 +1888,141 @@ while True:
       <div class="section">
         <h2>⏱️ Class Timeline</h2>
         <table class="styled-table">
-          <tr><th>Activity</th><th>Duration</th></tr>
-          <tr><td>Previous Class Review</td><td>10 min</td></tr>
-          <tr><td>Introduction to Binary Files & Bytes</td><td>15 min</td></tr>
-          <tr><td>Binary File Modes & Basic Binary I/O</td><td>15 min</td></tr>
-          <tr><td>The <code>pickle</code> Module Theory & Protocols</td><td>15 min</td></tr>
-          <tr><td>Serializing Lists, Tuples, Dictionaries, & Custom Classes</td><td>20 min</td></tr>
-          <tr><td>Pickle Security Risks & Best Practices</td><td>10 min</td></tr>
-          <tr><td>Live Coding & Mini Projects</td><td>25 min</td></tr>
-          <tr><td>Practice Exercises & Homework</td><td>10 min</td></tr>
+          <tr><th>Time</th><th>Topic</th></tr>
+          <tr><td>10 min</td><td>Previous Class Review</td></tr>
+          <tr><td>20 min</td><td>Binary Files</td></tr>
+          <tr><td>20 min</td><td>Bytes & Encoding</td></tr>
+          <tr><td>20 min</td><td>File Modes</td></tr>
+          <tr><td>30 min</td><td>Pickle Module</td></tr>
+          <tr><td>10 min</td><td>Mini Project</td></tr>
+          <tr><td>10 min</td><td>Quiz & Homework</td></tr>
         </table>
       </div>
 
-      <!-- 4. Text Files vs Binary Files -->
+      <!-- 4. Previous Class Review -->
+      <div class="quiz-container" style="border-left-color: var(--violet);">
+        <h3>⏱️ Previous Class Review (10 Minutes)</h3>
+        <p>Revision questions for students:</p>
+        <ul style="margin-left: 20px; line-height: 1.8; list-style-type: none; padding-left: 0;">
+          <li><strong>Q1: What is a directory?</strong></li>
+          <li style="color: var(--green); margin-bottom: 10px;">➔ Answer: A folder that stores files.</li>
+          <li><strong>Q2: Which module is the modern way to work with folders?</strong></li>
+          <li style="color: var(--green); margin-bottom: 10px;">➔ Answer: <code>pathlib</code></li>
+          <li><strong>Q3: How do we create a folder?</strong></li>
+          <li style="color: var(--green); margin-bottom: 10px;">➔ Answer: <code>Path("Projects").mkdir()</code></li>
+          <li><strong>Q4: How do we list files?</strong></li>
+          <li style="color: var(--green);">➔ Answer: <code>os.listdir()</code> or <code>Path(".").iterdir()</code></li>
+        </ul>
+      </div>
+
+      <!-- 5. Today's Topic Introduction -->
       <div class="section">
-        <h2>📖 Part 1 — Text Files vs Binary Files</h2>
-        <p>A <strong>text file</strong> contains characters encoded using standard character mappings (like ASCII or UTF-8). A <strong>binary file</strong> contains raw bytes (0s and 1s) representing custom structures, multimedia, or serialized memory blocks.</p>
+        <h2>📖 Today's Topic</h2>
+        <div class="visual-diagram" style="text-align: center; padding: 15px; font-family: monospace;">
+          Text Files ➔ Binary Files ➔ Saving Python Objects (Like professional software!)
+        </div>
         
-        <h3 style="margin-top:15px;">Comparison Matrix</h3>
-        <table class="styled-table">
-          <tr><th>Feature</th><th>Text Files (.txt, .py, .json)</th><th>Binary Files (.png, .mp3, .pkl)</th></tr>
-          <tr><td><strong>Readability</strong></td><td>Human-readable in standard editors.</td><td>Looks like scrambled characters or raw hex.</td></tr>
-          <tr><td><strong>Encoding</strong></td><td>Requires character maps (UTF-8, ASCII).</td><td>No character encoding, raw bytes.</td></tr>
-          <tr><td><strong>Newline handling</strong></td><td>Auto-translates dynamic newlines (\n ↔ \r\n).</td><td>No translation; read exactly as stored.</td></tr>
-        </table>
+        <h3 style="margin-top:20px;">🎮 Real-Life Story</h3>
+        <p>Imagine you are making a video game. The player has a <strong>Name, Health, Coins, Weapons, and Level</strong>. When the player exits the game, everything must be saved. Tomorrow, when the player opens the game again, everything should come back exactly the same! How do we achieve this? <strong>Binary files!</strong></p>
+      </div>
+
+      <!-- 6. Part 1 - What is a Binary File? -->
+      <div class="section">
+        <h2>📖 Part 1 — What is a Binary File?</h2>
+        <p>Everything inside a computer is stored as <code>0</code> or <code>1</code>. These are called <strong>Bits</strong>. Computers understand only electric ON (1) or electric OFF (0).</p>
+        
+        <h3 style="margin-top:15px;">Bit vs Byte</h3>
+        <p>One single bit is a <code>1</code> or a <code>0</code>. An entire group of <strong>eight bits</strong> makes up <strong>1 Byte</strong>.</p>
+        
+        <div class="visual-diagram" style="text-align: left; padding: 15px; font-family: monospace; line-height: 1.6;">
+          1 bit ➔ 0 or 1<br><br>
+          8 bits ➔ 01000001 ➔ 1 Byte
+        </div>
+
+        <h3 style="margin-top:20px;">Why Bytes?</h3>
+        <p>Computers do not understand the word "Hello" directly. Instead, they read raw bytes representing the binary signals:</p>
+        <div class="visual-diagram" style="text-align: left; padding: 15px; font-family: monospace; line-height: 1.4;">
+          01001000 (H)<br>
+          01100101 (e)<br>
+          01101100 (l)<br>
+          01101100 (l)<br>
+          01101111 (o)
+        </div>
+
+        <h3 style="margin-top:20px;">Text Files vs Binary Files</h3>
+        <p><strong>Text Files:</strong> Suppose we save "Hello" inside <code>hello.txt</code>. The computer stores the numbers <code>72, 101, 108, 108, 111</code>, which are converted to binary. Python automatically handles character mappings under the hood so we do not notice.</p>
+        <p><strong>Binary Files:</strong> Storing data as raw bytes (like Images, Videos, Audio, PDFs, Excel sheets, ZIP files, or Pickled databases). If you open them in Notepad, you see scrambled characters like <code>♦☺☻╣▒▒▓▓</code> because they are not meant to be read as text.</p>
 
         <div class="analogy-card" style="margin-top:20px;">
           <h4>🧠 Real-Life Analogy</h4>
-          <p>Writing a <strong>text file</strong> is like writing a letter in English—anyone who speaks English can read it. Writing a <strong>binary file</strong> is like packaging a structured Lego set in a box; it isn't readable text, but the pieces fit together perfectly when opened by the matching machine!</p>
+          <ul>
+            <li><strong>Text File:</strong> Like a written paper letter. Anyone can read it directly.</li>
+            <li><strong>Binary File:</strong> Like a sealed machine chip. Humans cannot read it, but machines decode it instantly.</li>
+          </ul>
         </div>
       </div>
 
-      <!-- 5. Understanding Bytes & Encodings -->
+      <!-- 7. Code Comparison -->
       <div class="section">
-        <h2>📖 Part 2 — Understanding Bytes & Encodings</h2>
-        <p>Computers only understand 0s and 1s. A single byte consists of 8 bits, yielding 256 unique combinations (from 0 to 255). Python handles raw binary data using the <code>bytes</code> type.</p>
+        <h2>💻 Text vs Binary Writing Code Comparison</h2>
+        
+        <h3>Text File Example</h3>
         <div class="code-container">
-          <pre class="code-block"><code># Create a bytes object
-data = b'Hello'
-print(type(data)) # &lt;class 'bytes'&gt;
-print(data[0]) # Output: 72 (ASCII decimal code for 'H')
+          <pre class="code-block"><code>with open("notes.txt", "w") as file:
+    file.write("Python")</code></pre>
+        </div>
+        <p>If you open <code>notes.txt</code> in Notepad, you see: <code>Python</code>.</p>
 
+        <h3 style="margin-top:20px;">Binary File Example</h3>
+        <div class="code-container">
+          <pre class="code-block"><code>with open("data.bin", "wb") as file:
+    file.write(b"Python")</code></pre>
+        </div>
+        <p>Notice the prefix <code>b</code> which means <strong>Bytes</strong>, not a plain String.</p>
+
+        <h3 style="margin-top:20px;">What is b?</h3>
+        <div class="code-container">
+          <pre class="code-block"><code>print(type("Hello")) # Output: &lt;class 'str'&gt;
+print(type(b"Hello")) # Output: &lt;class 'bytes'&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- 8. Why Use Binary Files -->
+      <div class="section">
+        <h2>📖 Why Use Binary Files?</h2>
+        <p>Because binary files can store complex structures without losing information, including:</p>
+        <ul>
+          <li>✅ Images, Videos, and Audio</li>
+          <li>✅ Machine Learning Models</li>
+          <li>✅ Databases</li>
+          <li>✅ Python Objects & Game States</li>
+        </ul>
+
+        <table class="styled-table" style="margin-top:20px;">
+          <tr><th>Text File</th><th>Binary File</th></tr>
+          <tr><td>Human readable</td><td>Machine readable</td></tr>
+          <tr><td>Stores characters</td><td>Stores bytes</td></tr>
+          <tr><td>Uses encoding</td><td>Raw binary</td></tr>
+          <tr><td>Format example: .txt</td><td>Format example: .jpg, .pdf, .pickle</td></tr>
+        </table>
+      </div>
+
+      <!-- 9. Character Encodings -->
+      <div class="section">
+        <h2>📖 Understanding Character Encoding</h2>
+        <p>Humans read the letter <code>A</code>, the computer stores ASCII/Unicode <code>65</code>, which translates to binary <code>01000001</code>. Python maps characters to bytes using encodings like UTF-8.</p>
+        <div class="code-container">
+          <pre class="code-block"><code>text = "Hello"
 # Convert string to bytes (Encoding)
-encoded_bytes = "Python 🐍".encode('utf-8')
-print(encoded_bytes) # Output: b'Python ð'
+data = text.encode("utf-8")
+print(data) # Output: b'Hello'
 
 # Convert bytes back to string (Decoding)
-decoded_str = encoded_bytes.decode('utf-8')
-print(decoded_str) # Output: Python 🐍</code></pre>
+print(data.decode("utf-8")) # Output: Hello</code></pre>
         </div>
       </div>
 
-      <!-- 6. Binary File Modes -->
+      <!-- 10. Binary File Modes -->
       <div class="section">
         <h2>📖 Part 3 — Binary File Modes</h2>
         <p>To read or write binary data, we append <code>'b'</code> to the file mode:</p>
@@ -1962,7 +2049,7 @@ with open("data.bin", "rb") as f:
         </div>
       </div>
 
-      <!-- 7. Serialization & The pickle Module -->
+      <!-- 11. Serialization & The pickle Module -->
       <div class="section">
         <h2>📖 Part 4 — Serialization & The pickle Module</h2>
         <p><strong>Serialization</strong> is the process of converting a complex Python memory object (like list, dict, custom class instances) into a byte stream to be stored on disk or transmitted. In Python, this is called <strong>Pickling</strong>. The reverse process is called <strong>Unpickling</strong>.</p>
@@ -1977,7 +2064,7 @@ with open("data.bin", "rb") as f:
         </table>
       </div>
 
-      <!-- 8. Serializing Built-in Objects -->
+      <!-- 12. Serializing Built-in Objects -->
       <div class="section">
         <h2>📖 Part 5 — Serializing Lists, Dictionaries & Nested Objects</h2>
         <p>Let's save and load built-in Python structures:</p>
@@ -2004,7 +2091,7 @@ print(f"Loaded Profile: {loaded_profile['username']} (Level {loaded_profile['lev
         </div>
       </div>
 
-      <!-- 9. Serializing Custom Classes -->
+      <!-- 13. Serializing Custom Classes -->
       <div class="section">
         <h2>📖 Part 6 — Serializing Custom Classes</h2>
         <p>Pickle can save full instances of custom defined classes. When unpickled, Python restores both the instance attributes and the class methods!</p>
@@ -2037,7 +2124,7 @@ print(loaded_robot.charge()) # RoboCore charged!</code></pre>
         </div>
       </div>
 
-      <!-- 10. Pickle Security Risks -->
+      <!-- 14. Pickle Security Risks -->
       <div class="callout callout-warn">
         <div class="callout-text">
           <strong>🚨 CRITICAL: Pickle Security Risks & Remote Code Execution (RCE)</strong>
@@ -2058,7 +2145,7 @@ payload = pickle.dumps(Malicious())
         </div>
       </div>
 
-      <!-- 11. Common Errors -->
+      <!-- 15. Common Errors -->
       <div class="callout callout-warn">
         <div class="callout-text">
           <strong>⚠️ Common Errors & Troubleshooting:</strong>
@@ -2069,7 +2156,7 @@ payload = pickle.dumps(Malicious())
         </div>
       </div>
 
-      <!-- 12. Live Coding & Projects -->
+      <!-- 16. Live Coding & Projects -->
       <div class="section" style="border-left-color: var(--violet);">
         <h2>🛠️ Mini Project 1: Save Game System</h2>
         <p>Save and restore a player profile configuration structure with items, HP, levels, and coordinates.</p>
@@ -2151,7 +2238,7 @@ show_contacts()</code></pre>
         </div>
       </div>
 
-      <!-- 13. Practice Exercises -->
+      <!-- 17. Practice Exercises -->
       <div class="quiz-container">
         <h3>✏️ Practice Exercises (20 Minutes)</h3>
         <ul style="margin-left: 20px; line-height: 1.8;">
@@ -2163,13 +2250,13 @@ show_contacts()</code></pre>
         </ul>
       </div>
 
-      <!-- 14. Homework -->
+      <!-- 18. Homework -->
       <div class="section" style="border-left-color: var(--green);">
         <h2>🏠 Homework Assignment: save_game_editor.py</h2>
         <p>Write a program that loads a serialized game character pickle file, prompts the user to edit their level, hp, or stats, and serializes the modified attributes back to the save game database file.</p>
       </div>
 
-      <!-- 15. Interview Questions -->
+      <!-- 19. Interview Questions -->
       <div class="quiz-container" style="border-left-color: var(--indigo);">
         <h3>🗣️ Interview Questions</h3>
         <ol style="margin-left: 20px; line-height: 1.8;">
@@ -2180,7 +2267,7 @@ show_contacts()</code></pre>
         </ol>
       </div>
 
-      <!-- 16. Review Quiz -->
+      <!-- 20. Review Quiz -->
       <div class="quiz-container">
         <h3>❓ Review Quiz (MCQs & Short Questions)</h3>
         <div class="q-item">
